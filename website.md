@@ -30,3 +30,14 @@ Nog te bespreken/ overwegen:
 - daadwerkelijke berekening voor elke input vs gestandaardiseerde adviezen op basis van input (JG: ik denk zelf de tweede)
 - VLM beschouwing van foto gevel wel of niet 
 - tot hoever gaat ons advies
+
+### De website online hosten for free
+
+Om de website te hosten kunnen we netlify gebruiken. het is https dus het is ook encrypted, domein kunnen we niet bepalen tenzij we onze eigen provider betalen. maar netlify is alles gratis. 
+
+website: [netlify](netlify.com)
+
+### md tips 
+
+- als je ctrl + shift + v drukt krijg je nettere preview (of rechts boven bij text editor dropdown klik je op markdown preview)
+- titels begin je met #, hoe meer # hoe kleiner
