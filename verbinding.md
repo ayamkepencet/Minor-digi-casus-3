@@ -1,0 +1,1 @@
+We ontwerpen een verbinding die het makkelijk moet maken om diverse nieuwe gevelafwerkingen/ toevoegingen aan een bestaande gevel op te hangen: 
