@@ -1,2 +1,2 @@
 # Minor-digi-casus-3
-eigen bedrijf lets go
+Project van jgreeve en ayamkepencet
