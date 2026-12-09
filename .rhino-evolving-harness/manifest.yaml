@@ -6,8 +6,13 @@
 
 schema: 1
 updated: 2026-12-09
+# The version the recipes were last *exercised* on, not re-verified on. Read from the producer
+# string in files/verbinding-1.3dm ("Rhinoceros 8.35"); the same install wrote format 80.
+# After any Rhino upgrade, re-probe with the smallest script that exercises the snippet and update
+# recipes + this block rather than working around the difference (INDEX.md, "Before trusting").
 verified_against:
-  rhino: unknown        # record the version the recipes were last verified on
+  rhino: "8.35"
+  file_format: 80
   mcp_server: rhino
 
 entry_sources:
@@ -67,8 +72,18 @@ capabilities:
   agents:                rhino-verifier # adversarial geometry audit
 
 validation:
-  # every invariant and route target must resolve
+  # Bash (Git Bash on Windows). Each prints only its label, or the offending id/path.
   commands:
-    - "test -f .rhino-evolving-harness/INDEX.md"
-    - "ls .rhino-evolving-harness/recipes/*.md .rhino-evolving-harness/workflows/*.md"
+    - "test -f .rhino-evolving-harness/INDEX.md && echo INDEX: PASS"
+    - "ls .rhino-evolving-harness/recipes/*.md .rhino-evolving-harness/workflows/*.md > /dev/null && echo files: PASS"
+    # every id cited in INDEX.md or this file must have a matching entry
+    - >-
+      comm -23 <(grep -oh 'rh-[0-9]\{4\}' .rhino-evolving-harness/INDEX.md
+      .rhino-evolving-harness/manifest.yaml | sort -u)
+      <(ls .rhino-evolving-harness/entries/ | grep -o '^rh-[0-9]\{4\}' | sort -u)
+    # every recipe and workflow named in either file must exist
+    - >-
+      grep -ohE '(recipes|workflows)/[0-9a-z-]+\.md' .rhino-evolving-harness/INDEX.md
+      .rhino-evolving-harness/manifest.yaml | sort -u
+      | while read f; do test -f ".rhino-evolving-harness/$f" || echo "MISSING $f"; done
     - "grep -L '^## Rule' .rhino-evolving-harness/entries/*.md || true"

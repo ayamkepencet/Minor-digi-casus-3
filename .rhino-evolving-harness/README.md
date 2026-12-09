@@ -18,7 +18,7 @@ atomic, typed and cross-linked instead of written as prose.
 ├── manifest.yaml    # machine-readable routes, invariant→entry edges, capability status
 ├── recipes/         # verified, copy-ready code, one file per technique
 ├── workflows/       # ordered checklists for whole tasks
-├── install/         # skill + subagent staged for .vibe/, plus install steps
+├── install/         # how .vibe/ was set up; .vibe/ is the source of truth
 ├── playbook.md      # long-form rules; INDEX is the condensed form
 ├── README.md        # this file: purpose, schema, index of entries
 └── entries/         # one atomic finding per file, with the evidence
