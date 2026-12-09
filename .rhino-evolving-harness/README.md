@@ -14,15 +14,27 @@ atomic, typed and cross-linked instead of written as prose.
 
 ```
 .rhino-evolving-harness/
-├── README.md        # this file: purpose, schema, index, open blockers
-├── playbook.md      # distilled rules, read this first
-└── entries/         # one atomic finding per file
+├── INDEX.md         # ★ read this first: ten invariants + a route table
+├── manifest.yaml    # machine-readable routes, invariant→entry edges, capability status
+├── recipes/         # verified, copy-ready code, one file per technique
+├── workflows/       # ordered checklists for whole tasks
+├── install/         # skill + subagent staged for .vibe/, plus install steps
+├── playbook.md      # long-form rules; INDEX is the condensed form
+├── README.md        # this file: purpose, schema, index of entries
+└── entries/         # one atomic finding per file, with the evidence
     └── rh-NNNN-slug.md
 ```
 
-`playbook.md` is the cheap entry point: the rules a future session should load before touching
-Rhino. `entries/` is the evidence behind each rule. A rule in the playbook must cite the entry
-id that produced it.
+**`INDEX.md` is the entry point.** It carries the ten non-negotiable rules and a table mapping a
+task to the one or two files worth loading. The point is that a future session reads ~2 KB instead
+of this entire folder.
+
+`recipes/` and `workflows/` are the actionable layer. `entries/` is the evidence layer — load it
+only to justify or change a rule. `playbook.md` is the long form of `INDEX.md`, for when the
+condensed version is not enough.
+
+Every rule in `INDEX.md` must cite an entry id; every route must name a file that exists.
+`manifest.yaml` records both so they can be validated as data.
 
 Note: the folder name starts with a dot, so most file browsers hide it. It is not ignored by
 git and should be committed to persist.
@@ -82,6 +94,7 @@ discovery. Use `status: open` only when something is still broken or unproven.
 | rh-0014 | failure | api | resolved | `Transform(..., deleteOriginal=False)` copies instead of moving |
 | rh-0015 | failure | verification | resolved | AABB overlap gives false clashes on solids with voids |
 | rh-0016 | failure | api | resolved | a Python list will not bind to the `IEnumerable<Brep>` boolean overload |
+| rh-0017 | failure | verification | resolved | an offset parameter accepted but never applied built the model in the wrong place |
 
 Regenerate the table after adding entries:
 
@@ -124,6 +137,12 @@ Rules that emerged from rh-0013 and rh-0014, applied in practice:
 
 1. Pick the next id; never reuse or renumber.
 2. Copy the schema above, fill the frontmatter, keep the section order.
-3. Add the row to the Index table.
-4. If the entry yields a rule, add it to `playbook.md` citing the id.
-5. If it closes a blocker, update this section and set `status: resolved`.
+3. Add the row to the Index table in this file.
+4. If the entry yields a rule, add it to `INDEX.md` (condensed) and `playbook.md` (long form),
+   citing the id — and add the invariant→entry edge to `manifest.yaml`.
+5. If it changes how a technique should be done, fix the relevant file in `recipes/` or
+   `workflows/` rather than leaving the correction only in the entry.
+6. If it closes a blocker, update this section and set `status: resolved`.
+
+Run the validation block at the bottom of `manifest.yaml` afterwards: every cited id must exist,
+every route must name a real file, and every entry must carry the five sections.
