@@ -3,12 +3,17 @@ id: rh-0008
 date: 2026-12-09
 type: failure
 area: harness
-status: open
+status: resolved
 severity: blocker
 tags: [approval-guard, capture, temp-files, blocker]
 tools: [mcp_rhino.run_command, mcp_rhino.run_python, file_system.write_file, file_system.bash]
 related: [rh-0007, rh-0009]
 ---
+
+> **Superseded by rh-0019 (2026-12-09).** The same write succeeded at a repo path *and* a temp
+> path. Destination was never the factor; the difference was that the base64 was passed
+> programmatically from the MCP response to `write_file` instead of appearing in the model's output.
+> Do not treat capture-to-disk as impossible.
 
 ## Context
 

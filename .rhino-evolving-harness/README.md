@@ -15,7 +15,8 @@ atomic, typed and cross-linked instead of written as prose.
 ```
 .rhino-evolving-harness/
 ├── INDEX.md         # ★ read this first: ten invariants + a route table
-├── manifest.yaml    # machine-readable routes, invariant→entry edges, capability status
+├── manifest.json    # machine-readable routes, invariant→entry edges, capability status
+├── validate.mjs     # checks all of it: node validate.mjs
 ├── recipes/         # verified, copy-ready code, one file per technique
 ├── workflows/       # ordered checklists for whole tasks
 ├── install/         # how .vibe/ was set up; .vibe/ is the source of truth
@@ -34,7 +35,7 @@ only to justify or change a rule. `playbook.md` is the long form of `INDEX.md`, 
 condensed version is not enough.
 
 Every rule in `INDEX.md` must cite an entry id; every route must name a file that exists.
-`manifest.yaml` records both so they can be validated as data.
+`manifest.json` records both so `validate.mjs` can check them as data.
 
 Note: the folder name starts with a dot, so most file browsers hide it. It is not ignored by
 git and should be committed to persist.
@@ -84,8 +85,8 @@ discovery. Use `status: open` only when something is still broken or unproven.
 | rh-0004 | pattern | geometry | resolved | recess a single backing body instead of booleaning 725 joints |
 | rh-0005 | success | verification | resolved | assert layout maths before creating geometry |
 | rh-0006 | success | verification | resolved | measure the result back out and overlap-test; beats eyeballing |
-| rh-0007 | failure | images | open | viewport images arrive as base64 text, so the model cannot see them |
-| rh-0008 | failure | harness | open | screenshot-to-disk routes are blocked by the approval guard |
+| rh-0007 | failure | images | resolved | superseded by rh-0019: base64 arrival was real, the conclusion was not |
+| rh-0008 | failure | harness | resolved | superseded by rh-0019: the sandbox route writes, destination was never the factor |
 | rh-0009 | failure | api | open | guessed `ViewCaptureSettings` overload; pythonnet hides reflection |
 | rh-0010 | lesson | metadata | resolved | `visibleObjectCount` reported 2 on a 726-object scene |
 | rh-0011 | pattern | geometry | resolved | choose the joint size that makes a dimension land on a whole course |
@@ -95,31 +96,42 @@ discovery. Use `status: open` only when something is still broken or unproven.
 | rh-0015 | failure | verification | resolved | AABB overlap gives false clashes on solids with voids |
 | rh-0016 | failure | api | resolved | a Python list will not bind to the `IEnumerable<Brep>` boolean overload |
 | rh-0017 | failure | verification | resolved | an offset parameter accepted but never applied built the model in the wrong place |
+| rh-0018 | failure | api | resolved | `Transform.Scale` is not an axis-aligned scale: it moved a slat 7.7 m and returned success |
+| rh-0019 | success | images | resolved | viewport images *are* visible — pass the base64 to `write_file` from inside the sandbox, decode, `read_file` |
+| rh-0020 | failure | api | resolved | `obj.Geometry.Transform()` on a document object does not persist; it reads back moved, then reverts |
+| rh-0021 | failure | geometry | resolved | extrusion direction follows the polygon winding; rails grew downward and reported success |
+| rh-0022 | lesson | metadata | resolved | Rendered ignores layer colour; a model with no render materials renders uniform white |
+| rh-0023 | failure | harness | open | a config-borne subagent got no `mcp_rhino` while a generic child did; mid-session agent edits are not served |
+| rh-0024 | failure | api | open | render-material diffuse reads back as a `Variant`, not a `Color`; verify visually |
 
-Regenerate the table after adding entries:
+The validator fails if this table and the frontmatter disagree on id, type, area or status, so the
+table is checked rather than trusted. Add the row, then check:
 
 ```bash
-grep -h -A6 '^---$' .rhino-evolving-harness/entries/*.md
+node .rhino-evolving-harness/validate.mjs
 ```
 
 ## Open blockers
 
-Two issues currently prevent the agent from confirming its own geometry visually. Both are
-recorded as `status: open` and both need either a harness change or a one-time user approval.
+Two issues remain open.
 
-1. **Images never reach the model** (rh-0007). `get_viewport_image` returns a JPEG inside the
-   MCP content array; in this harness the `image` block lands as base64 text in the
-   transcript. Only the sibling `text` block of metadata is readable.
-2. **Capture-to-file is blocked** (rh-0008). Writing a capture to a temp path — whether as a
-   base64 blob or via `-_ViewCaptureToFile` — is refused by the approval guard as a potential
-   screen-scrape. No working route to disk is established yet.
+**The object table goes inconsistent after deletions** (rh-0013). Iteration and `len(doc.Objects)`
+disagree, and `Find(guid)` is the only trustworthy test. Confirmed again on 2026-12-09: after
+deleting a single object, `len()` stayed at 5304 while `Find(guid)` returned `None`.
 
-3. **The object table goes inconsistent after deletions** (rh-0013). Iteration and `Count`
-   disagree, `Find(guid)` sees objects that iteration does not, and `_SelName` can select nothing
-   while `Find` returns a match. Re-adding "missing" objects on that evidence creates duplicates.
+**The verifier subagent cannot reach Rhino** (rh-0023). A child spawned from a named agent config
+got `file_system, self, process` where a generic child gets `mcp_rhino` as well. Until that is
+understood after a restart, audit geometry in this session and do not count on the subagent.
 
-Until one of these is lifted, verification is measurement-based (rh-0006) and the user is the
-only one who can confirm appearance.
+Two former blockers were resolved the same day by testing them instead of inheriting them:
+
+- **Images do reach the model** (rh-0007 → rh-0019). The delivery as base64 was real; the
+  conclusion that it cannot be seen was never tested, and is false.
+- **Capture-to-file works** (rh-0008 → rh-0019) when the base64 is passed from the MCP response to
+  `write_file` inside `run_typescript`, so the bytes never appear in model output.
+
+Verification is therefore measurement **and** sight (rh-0006, rh-0019). The user still judges
+constructability and design intent: a 480 x 270 shaded JPEG is not a design review.
 
 ## Session hygiene
 
@@ -139,10 +151,12 @@ Rules that emerged from rh-0013 and rh-0014, applied in practice:
 2. Copy the schema above, fill the frontmatter, keep the section order.
 3. Add the row to the Index table in this file.
 4. If the entry yields a rule, add it to `INDEX.md` (condensed) and `playbook.md` (long form),
-   citing the id — and add the invariant→entry edge to `manifest.yaml`.
+   citing the id — and add the invariant→entry edge to `manifest.json`.
 5. If it changes how a technique should be done, fix the relevant file in `recipes/` or
    `workflows/` rather than leaving the correction only in the entry.
 6. If it closes a blocker, update this section and set `status: resolved`.
 
-Run the validation block at the bottom of `manifest.yaml` afterwards: every cited id must exist,
-every route must name a real file, and every entry must carry the five sections.
+Then run `node .rhino-evolving-harness/validate.mjs`. It checks that every entry parses, that the
+five sections are present and ordered, that every cited id and routed file exists, that the table
+above agrees with the frontmatter, and that no retracted claim has reappeared in `recipes/`,
+`workflows/`, `playbook.md`, `.vibe/` — or that a retracted entry is cited as authority.

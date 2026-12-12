@@ -3,12 +3,16 @@ id: rh-0007
 date: 2026-12-09
 type: failure
 area: images
-status: open
+status: resolved
 severity: blocker
 tags: [viewport, images, base64, blindness]
 tools: [mcp_rhino.get_viewport_image]
 related: [rh-0008, rh-0006, rh-0010]
 ---
+
+> **Wrong conclusion — see rh-0019 (2026-12-09).** The delivery as base64 is confirmed, but the
+> step from base64 to a visible image was never tested. It works: write the payload to a file from
+> inside the sandbox, decode it, and `read_file` renders it. "The model cannot see images" is false.
 
 ## Context
 
