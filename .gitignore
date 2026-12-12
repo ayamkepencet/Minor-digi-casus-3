@@ -1,0 +1,9 @@
+# Rhino documents are binaries of ~100 MB and re-saved constantly.
+# One versioned save per session would add ~14 MB (compressed) to history every time, so the
+# model is kept out of git. The .3dm is shared separately — ask the other project member which
+# copy is current before modelling on it.
+*.3dm
+*.3dmbak
+
+# Rhino per-user lock file: machine-local, meaningless to anyone else.
+*.rhl

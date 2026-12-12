@@ -43,7 +43,7 @@ appears on every tool. None of these were exercised either.
 4. **Place one component, then `g1_get_canvas_graph` again.** Confirm it landed and learn what the
    graph report contains before building more.
 5. **Record what actually happened here**, as entries with real evidence, and upgrade the status
-   table in `manifest.yaml`.
+   status table in `manifest.json`.
 
 ## Rules that carry over unchanged
 
@@ -52,7 +52,9 @@ appears on every tool. None of these were exercised either.
 - Assert before and measure after *(rh-0005, rh-0006)*. In GH the equivalent of "measure" is reading
   the canvas graph back and solving.
 - `get_context` first *(rh-0001)* — it is the only visibility into canvas state.
-- You cannot see the canvas. Do not claim a definition "looks right" *(rh-0007)*.
+- No tool in this server returns canvas pixels, so a Grasshopper definition is judged by its graph
+  report and solve outputs, not by sight. The Rhino viewport is different: that one you capture and
+  read *(rh-0019)*.
 
 ## Questions the first session should answer
 

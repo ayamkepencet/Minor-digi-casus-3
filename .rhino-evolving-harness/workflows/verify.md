@@ -53,10 +53,12 @@ report a count and move on.
   `startswith("baksteen_")` filter silently merged a new facade with an older wall and produced 122
   phantom failures.
 
-## 7. Appearance — hand it over
+## 7. Appearance — look, then hand over the verdict
 
-You cannot see it. Say so plainly and ask the user. Do not soften it to "should look correct".
-*(rh-0007)*
+Capture the viewport and look at the render before reporting (`recipes/04-viewport.md`). Report
+what you saw and what you measured as two separate statements, never merged into one confident
+"looks correct". A 480 x 270 shaded JPEG catches layout errors; material, buildability and design
+intent stay with the user. *(rh-0019)*
 
 ## What to report
 

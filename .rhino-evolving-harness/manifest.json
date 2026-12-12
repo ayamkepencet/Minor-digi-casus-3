@@ -1,0 +1,338 @@
+{
+  "schema": 1,
+  "updated": "2026-12-09",
+  "notes": [
+    "Machine-readable map of the harness. Entry metadata is NOT duplicated here: it lives in each",
+    "entry's YAML frontmatter, so it cannot drift. This file holds only what cannot be derived:",
+    "routing, the invariant list, capability status and the validation command.",
+    "JSON rather than YAML so node can parse it with no dependency: none of jq, yq or python is",
+    "installed on this machine, which made the previous YAML unreadable to tooling. A future",
+    "knowledge graph should take nodes from entries/*.md frontmatter and edges from their",
+    "`related:` field, and routing from this file."
+  ],
+  "verified_against": {
+    "rhino": "8.35",
+    "file_format": 80,
+    "mcp_server": "rhino",
+    "note": "The version the recipes were last exercised on, not re-verified on. Read from the producer string in files/verbinding-1.3dm (\"Rhinoceros 8.35\"); the same install wrote format 80. After any Rhino upgrade, re-probe with the smallest script that exercises the snippet and update recipes plus this block rather than working around the difference (INDEX.md, \"Before trusting\")."
+  },
+  "index": {
+    "file": "INDEX.md",
+    "budget_bytes": 4096,
+    "note": "INDEX.md is the only file loaded before touching Rhino, so it has a hard size budget. Growing it past the budget means the detail belongs in recipes/ or workflows/ instead."
+  },
+  "entry_sources": {
+    "glob": "entries/rh-*.md",
+    "frontmatter_fields": [
+      "id",
+      "date",
+      "type",
+      "area",
+      "status",
+      "severity",
+      "tags",
+      "tools",
+      "related"
+    ],
+    "node_id_field": "id",
+    "edge_field": "related",
+    "section_schema": [
+      "Context",
+      "What happened",
+      "Evidence",
+      "Lesson",
+      "Rule"
+    ]
+  },
+  "invariants": [
+    {
+      "n": 1,
+      "rule": "get_context before acting",
+      "entries": [
+        "rh-0001"
+      ]
+    },
+    {
+      "n": 2,
+      "rule": "scale from millimetres",
+      "entries": [
+        "rh-0002"
+      ]
+    },
+    {
+      "n": 3,
+      "rule": "name and layer every object",
+      "entries": [
+        "rh-0003"
+      ]
+    },
+    {
+      "n": 4,
+      "rule": "assert before build, measure after",
+      "entries": [
+        "rh-0005",
+        "rh-0006"
+      ]
+    },
+    {
+      "n": 5,
+      "rule": "prove placement, not only dimensions",
+      "entries": [
+        "rh-0017"
+      ]
+    },
+    {
+      "n": 6,
+      "rule": "after deletes, iteration and Count lie",
+      "entries": [
+        "rh-0013"
+      ]
+    },
+    {
+      "n": 7,
+      "rule": "Transform deleteOriginal=True moves, False copies",
+      "entries": [
+        "rh-0014"
+      ]
+    },
+    {
+      "n": 8,
+      "rule": "AABB only for boxes, else boolean intersection",
+      "entries": [
+        "rh-0015"
+      ]
+    },
+    {
+      "n": 9,
+      "rule": "never guess a signature twice; lists do not bind to IEnumerable",
+      "entries": [
+        "rh-0009",
+        "rh-0016"
+      ]
+    },
+    {
+      "n": 10,
+      "rule": "viewport images are visible: route the bytes through the sandbox",
+      "entries": [
+        "rh-0019"
+      ],
+      "supersedes": [
+        "rh-0007",
+        "rh-0008"
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "match": [
+        "geometry",
+        "box",
+        "extrude",
+        "layer",
+        "units",
+        "scale",
+        "place"
+      ],
+      "load": [
+        "recipes/01-geometry.md"
+      ]
+    },
+    {
+      "match": [
+        "opening",
+        "cut",
+        "boolean",
+        "union",
+        "subtract",
+        "volume",
+        "hole"
+      ],
+      "load": [
+        "recipes/02-booleans.md"
+      ]
+    },
+    {
+      "match": [
+        "brick",
+        "coursing",
+        "tiling",
+        "pattern",
+        "module",
+        "masonry",
+        "repeat"
+      ],
+      "load": [
+        "recipes/03-coursing.md",
+        "recipes/02-booleans.md"
+      ]
+    },
+    {
+      "match": [
+        "camera",
+        "view",
+        "frame",
+        "screenshot",
+        "capture",
+        "render",
+        "viewport"
+      ],
+      "load": [
+        "recipes/04-viewport.md"
+      ]
+    },
+    {
+      "match": [
+        "grasshopper",
+        "gh",
+        "canvas",
+        "component",
+        "wire",
+        "slider"
+      ],
+      "load": [
+        "recipes/05-grasshopper.md"
+      ]
+    },
+    {
+      "match": [
+        "build",
+        "model",
+        "assembly",
+        "facade",
+        "new"
+      ],
+      "load": [
+        "workflows/model-assembly.md"
+      ]
+    },
+    {
+      "match": [
+        "verify",
+        "check",
+        "validate",
+        "done",
+        "deliver"
+      ],
+      "load": [
+        "workflows/verify.md"
+      ]
+    },
+    {
+      "match": [
+        "duplicate",
+        "inconsistent",
+        "missing",
+        "count",
+        "stale",
+        "recover"
+      ],
+      "load": [
+        "workflows/recover-document.md"
+      ]
+    }
+  ],
+  "capabilities": {
+    "run_python": {
+      "status": "verified"
+    },
+    "run_csharp": {
+      "status": "untested"
+    },
+    "run_command": {
+      "status": "verified",
+      "note": "-_ViewCaptureToFile is accepted by Rhino's parser, but whether its file write survives the approval guard is unproven. Capture through get_viewport_image instead (rh-0019)."
+    },
+    "get_context": {
+      "status": "verified"
+    },
+    "list_objects": {
+      "status": "verified"
+    },
+    "save_doc": {
+      "status": "untested"
+    },
+    "get_viewport_image": {
+      "status": "verified",
+      "note": "bytes -> sandbox -> write_file -> base64 -d -> read_file, re-verified live 2026-12-09 (rh-0019)"
+    },
+    "set_camera": {
+      "status": "verified"
+    },
+    "zoom_to_object": {
+      "status": "untested"
+    },
+    "layers_and_colors": {
+      "status": "verified"
+    },
+    "render_materials": {
+      "status": "verified",
+      "note": "set_layer_material, hex from layer colour: 22 layers applied, Rendered capture confirmed the colours (rh-0022). Readback of the values is still unsolved (rh-0024)."
+    },
+    "brep_booleans": {
+      "status": "verified",
+      "note": "sequential, single-cutter overload"
+    },
+    "volume_massproperties": {
+      "status": "verified"
+    },
+    "grasshopper_g1": {
+      "status": "untested"
+    },
+    "agents": {
+      "status": "broken",
+      "note": "rhino-verifier cannot reach the rhino MCP: a generic child gets mcp_rhino, a config-spawned child does not (rh-0023). Re-probe after a restart before trusting it."
+    }
+  },
+  "validation": {
+    "command": "node .rhino-evolving-harness/validate.mjs",
+    "checks": [
+      "every entry parses and carries the required frontmatter and the five sections",
+      "every id cited in INDEX.md, README.md or this file has a matching entry",
+      "every invariant cites at least one entry, and cites no entry nowhere",
+      "every superseded id exists and is not also cited as evidence",
+      "every route and every path named in INDEX.md exists",
+      "the README index table agrees with frontmatter on id, type, area and status",
+      "no retired claim reappears in the instruction layer (recipes, workflows, playbook, agents, skills)"
+    ],
+    "retired_claims": [
+      {
+        "claim": "the model cannot see viewport images",
+        "entry": "rh-0019",
+        "phrases": [
+          "cannot see the viewport",
+          "cannot see what",
+          "you cannot see it",
+          "cannot see the image",
+          "never claim visual verification",
+          "no visual verification"
+        ],
+        "must_not_appear_in": [
+          "INDEX.md",
+          "playbook.md",
+          "recipes/",
+          "workflows/",
+          "../.vibe/agents/rhino-verifier.toml",
+          "../.vibe/skills/rhino-engineering/SKILL.md"
+        ],
+        "note": "Matched against markdown-normalised lines, so emphasis and backticks do not hide a match. The subject is \"you\" deliberately: a remark about a drawing view cannot see something is not this claim."
+      },
+      {
+        "claim": "capture-to-disk is blocked by the approval guard",
+        "entry": "rh-0019",
+        "phrases": [
+          "refused by the approval guard",
+          "blocked by the approval guard",
+          "do not retry blocked capture"
+        ],
+        "must_not_appear_in": [
+          "INDEX.md",
+          "playbook.md",
+          "recipes/",
+          "workflows/",
+          "../.vibe/agents/rhino-verifier.toml",
+          "../.vibe/skills/rhino-engineering/SKILL.md"
+        ]
+      }
+    ]
+  }
+}

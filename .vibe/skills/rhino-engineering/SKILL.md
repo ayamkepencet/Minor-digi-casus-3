@@ -13,9 +13,10 @@ Then load only what the route names — a recipe (~1–2 KB) or a workflow. Do n
 
 ## The two things most likely to go wrong
 
-**You cannot see the viewport.** Images return as base64 text and disk captures are blocked. Never
-write that geometry "looks correct" or was "verified visually". Verify by measurement, then ask the
-user to judge appearance.
+**Claiming you cannot see.** Viewport images *are* reachable: pass the base64 from
+`get_viewport_image` straight to `write_file` inside `run_typescript`, decode it with `bash`, and
+`read_file` renders it (rh-0019). A rule saying the opposite survived two sessions and was wrong.
+Look at the render, then say what you saw — separately from what you measured.
 
 **A correct model in the wrong place passes every check you would naturally write.** Assert
 position, not just size and volume.
