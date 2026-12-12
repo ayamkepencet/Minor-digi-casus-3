@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-labelledby="t">
+  <title id="t">Gevel met klimplanten langs kabels en een groene module met substraat.</title>
+  <rect width="320" height="200" fill="#F7F4EC"/>
+  <rect x="34" y="36" width="252" height="150" fill="#FFFDF8" stroke="#26332B" stroke-width="2"/>
+
+  <!-- cables -->
+  <g stroke="#26332B" stroke-width="1" stroke-dasharray="4 3" opacity=".6">
+    <path d="M72 42v138M100 42v138M128 42v138"/>
+  </g>
+  <!-- climbers -->
+  <g stroke="#3C6B4C" stroke-width="2.3" fill="none" stroke-linecap="round">
+    <path d="M72 174c-7-28 7-48 0-72s5-34 2-50"/>
+    <path d="M100 174c7-24-5-42 2-64s-5-30-2-46"/>
+    <path d="M128 174c-5-22 7-40 0-60"/>
+  </g>
+  <g fill="#3C6B4C" opacity=".9">
+    <ellipse cx="78" cy="120" rx="8.5" ry="4.6" transform="rotate(-24 78 120)"/>
+    <ellipse cx="96" cy="138" rx="8.5" ry="4.6" transform="rotate(18 96 138)"/>
+    <ellipse cx="124" cy="126" rx="7.5" ry="4.2" transform="rotate(-16 124 126)"/>
+    <ellipse cx="104" cy="98" rx="7.5" ry="4.2" transform="rotate(24 104 98)"/>
+    <ellipse cx="74" cy="78" rx="7.5" ry="4.2" transform="rotate(-30 74 78)"/>
+  </g>
+
+  <!-- green module -->
+  <rect x="182" y="72" width="82" height="62" rx="3" fill="#DEE7D8" stroke="#26332B" stroke-width="1.7"/>
+  <g fill="#3C6B4C">
+    <circle cx="203" cy="96" r="10"/><circle cx="226" cy="89" r="12"/><circle cx="247" cy="100" r="9"/>
+    <circle cx="215" cy="115" r="8.5"/><circle cx="240" cy="117" r="9.5"/>
+  </g>
+  <path d="M182 134h82" stroke="#26332B" stroke-width="1.5"/>
+  <path d="M223 134v16" stroke="#7C9AA8" stroke-width="1.5" stroke-dasharray="3 3"/>
+</svg>

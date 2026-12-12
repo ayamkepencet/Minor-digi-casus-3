@@ -1,0 +1,28 @@
+# Dependencies and caches (this project has no runtime dependencies, but keep
+# node_modules out of the repository in case someone installs tooling later).
+node_modules/
+.npm/
+.cache/
+
+# Build output and deployment files
+dist/
+.netlify/
+.netlify.toml.local
+
+# Temporary and generated files
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor and IDE settings
+.vscode/
+.idea/
+*.swp
+
+# Local environment and secrets: never commit credentials or API keys
+.env
+.env.*
+!.env.example

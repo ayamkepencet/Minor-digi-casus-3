@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 150" role="img" aria-labelledby="t">
+  <title id="t">Drie mogelijke plekken voor isolatie: in de spouw, aan de buitenzijde of aan de binnenzijde.</title>
+  <rect width="600" height="150" fill="#F7F4EC"/>
+
+  <!-- in de spouw -->
+  <g>
+    <rect x="40" y="30" width="30" height="90" fill="#E3C39B" stroke="#26332B" stroke-width="2"/>
+    <rect x="76" y="30" width="34" height="90" fill="#B9CDBB" stroke="#26332B" stroke-width="2"/>
+    <rect x="116" y="30" width="30" height="90" fill="#E6E2D6" stroke="#26332B" stroke-width="2"/>
+  </g>
+
+  <!-- aan de buitenzijde -->
+  <g>
+    <rect x="226" y="30" width="30" height="90" fill="#B9CDBB" stroke="#26332B" stroke-width="2"/>
+    <rect x="262" y="30" width="30" height="90" fill="#EFEAD9" stroke="#26332B" stroke-width="2"/>
+    <rect x="298" y="30" width="34" height="90" fill="#E6E2D6" stroke="#26332B" stroke-width="2"/>
+  </g>
+
+  <!-- aan de binnenzijde -->
+  <g>
+    <rect x="404" y="30" width="30" height="90" fill="#E3C39B" stroke="#26332B" stroke-width="2"/>
+    <rect x="440" y="30" width="34" height="90" fill="#E6E2D6" stroke="#26332B" stroke-width="2"/>
+    <rect x="480" y="30" width="30" height="90" fill="#B9CDBB" stroke="#26332B" stroke-width="2"/>
+  </g>
+
+  <!-- separation ticks -->
+  <path d="M180 30v90M350 30v90" stroke="#DCD5C6" stroke-width="2"/>
+</svg>

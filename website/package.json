@@ -1,0 +1,18 @@
+{
+  "name": "minor-digi-casus-3-website",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Prototype van de Gevelcheck-website (Minor Digi Casus 3). Static site, no runtime dependencies.",
+  "type": "module",
+  "scripts": {
+    "test": "node tests/assessment.test.js && node tests/photo.test.js && node tests/data.test.js && node tests/structure.test.js",
+    "test:assessment": "node tests/assessment.test.js",
+    "test:photo": "node tests/photo.test.js",
+    "test:data": "node tests/data.test.js",
+    "test:structure": "node tests/structure.test.js",
+    "serve": "python -m http.server 8000"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

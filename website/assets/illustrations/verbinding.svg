@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 300" role="img" aria-labelledby="t">
+  <title id="t">Schematische opbouw: verankering in de draagconstructie, gestandaardiseerde rail, verwisselbare adapter met gevelelement.</title>
+  <rect width="460" height="300" fill="#F7F4EC"/>
+
+  <!-- substrate -->
+  <rect x="56" y="40" width="64" height="220" fill="#E6E2D6" stroke="#26332B" stroke-width="2"/>
+  <!-- insulation / cavity -->
+  <rect x="126" y="40" width="42" height="220" fill="#B9CDBB" stroke="#26332B" stroke-width="2"/>
+
+  <!-- anchor through both layers -->
+  <rect x="56" y="140" width="112" height="11" fill="#26332B"/>
+  <circle cx="62" cy="145" r="6.5" fill="#26332B"/>
+
+  <!-- rail -->
+  <rect x="170" y="76" width="24" height="154" fill="#1F3D2B" stroke="#26332B" stroke-width="2"/>
+  <path d="M170 145h24" stroke="#FFFDF8" stroke-width="2"/>
+
+  <!-- adapters -->
+  <g fill="#C08A53" stroke="#26332B" stroke-width="1.5">
+    <rect x="194" y="96" width="48" height="18" rx="2.5"/>
+    <rect x="194" y="152" width="48" height="18" rx="2.5"/>
+  </g>
+
+  <!-- element -->
+  <rect x="248" y="76" width="16" height="154" fill="#E3C39B" stroke="#26332B" stroke-width="1.5"/>
+  <g stroke="#26332B" stroke-width="1" opacity=".45">
+    <path d="M264 100h120M264 144h120M264 188h120"/>
+  </g>
+</svg>

@@ -1,0 +1,504 @@
+{
+  "meta": {
+    "version": "0.2.0",
+    "updated": "2026-12-12",
+    "purpose": "Definition of the facade questionnaire. Pure content: the interface (js/questionnaire.js) renders whatever is described here, so new questions can be added without touching JavaScript.",
+    "validationNote": "Deze file bevat alleen vragen en antwoordopties, geen technische waarden. Vragen zijn nog niet inhoudelijk gevalideerd door een constructeur; de formulering is een eerste opzet.",
+    "presentationNote": "Elke vraag heeft een korte 'label' en een korte 'help' van een regel. Aanvullende uitleg staat in 'explain' en wordt in de interface achter 'Wat betekent dit?' getoond. Zo blijft de vragenlijst compact zonder informatie te verliezen.",
+    "howToAddAQuestion": "Add an object to the questions array of a step. Use a unique id, a type (radio, checkboxes, select, textarea, number, file), a short Dutch label, a one-line help and an optional longer explain. Options can be listed inline in 'options', or reused from another data file with 'optionsSource'. Use 'showIf' to show a question only when an earlier answer matches.",
+    "questionTypes": [
+      "radio",
+      "checkboxes",
+      "select",
+      "textarea",
+      "text",
+      "number",
+      "file"
+    ],
+    "showIfSyntax": "{ \"question\": \"<question id>\", \"in\": [\"value\", \"...\"] } or { \"question\": \"<id>\", \"notIn\": [\"...\"] }, optional \"matchesAny\": [ <conditions> ]"
+  },
+  "steps": [
+    {
+      "id": "woning",
+      "title": "Woninggegevens",
+      "intro": "Drie korte vragen over je woning.",
+      "questions": [
+        {
+          "id": "buildingType",
+          "type": "radio",
+          "required": true,
+          "label": "Wat voor woning heb je?",
+          "help": "Bij een appartement is de gevel meestal gemeenschappelijk eigendom.",
+          "explain": "Bij een appartement is de buitenmuur vaak onderdeel van de gemeenschappelijke delen. Dan is toestemming van de VvE nodig voordat je iets aan de gevel bevestigt. Bij een eengezinswoning bepaalt het woningtype vooral hoeveel gevel je tot je beschikking hebt.",
+          "optionsSource": "materials.buildingTypes"
+        },
+        {
+          "id": "constructionYear",
+          "type": "radio",
+          "required": true,
+          "label": "Wanneer is de woning ongeveer gebouwd?",
+          "help": "Een indicatie is genoeg.",
+          "explain": "Het bouwjaar geeft een eerste idee van de gevelopbouw: vroege woningen zijn vaak massief, latere woningen hebben meestal een spouw en isolatie. Het is een aanwijzing, geen bewijs van de werkelijke constructie.",
+          "optionsSource": "materials.constructionYears"
+        },
+        {
+          "id": "knowsFacade",
+          "type": "radio",
+          "required": true,
+          "label": "Weet je hoe je gevel is opgebouwd?",
+          "help": "Denk aan afwerking, spouw, isolatie en de dragende laag.",
+          "explain": "Weet je dit niet? Dat is geen probleem: in de volgende stap kun je bij elke vraag 'Ik weet het niet' kiezen. De check laat dan zien welke informatie nog ontbreekt.",
+          "options": [
+            {
+              "value": "yes",
+              "label": "Ja, ik weet het ongeveer",
+              "description": "Bijvoorbeeld via bouwtekeningen of een rapport."
+            },
+            {
+              "value": "partly",
+              "label": "Gedeeltelijk",
+              "description": "Sommige dingen weet ik wel, andere niet."
+            },
+            {
+              "value": "no",
+              "label": "Nee, ik weet het niet",
+              "description": "Ik heb geen idee wat er achter de afwerking zit."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gevelopbouw",
+      "title": "Gevelopbouw",
+      "intro": "Van buiten naar binnen. Weet je iets niet? Kies dan 'Ik weet het niet'.",
+      "explain": "Een gevel bestaat vaak uit meerdere lagen: een buitenafwerking, een spouw met of zonder isolatie, en een dragende laag. De bevestiging van een gevelelement moet uiteindelijk in die dragende laag terechtkomen.",
+      "illustration": "assets/illustrations/facade-layers.svg",
+      "illustrationCaption": "Schematische doorsnede: afwerking, spouw met isolatie en dragende laag.",
+      "questions": [
+        {
+          "id": "exteriorFinish",
+          "type": "radio",
+          "required": true,
+          "label": "Wat zit er aan de buitenkant van de gevel?",
+          "help": "De laag die je ziet als je buiten staat.",
+          "explain": "De buitenste laag zegt nog weinig over wat erachter zit. Achter stucwerk kan bijvoorbeeld metselwerk, isolatie of een dunne afwerklaag schuilgaan. Daarom vragen we in de volgende vragen naar de lagen daarachter.",
+          "optionsSource": "materials.finishMaterials"
+        },
+        {
+          "id": "cavity",
+          "type": "radio",
+          "required": true,
+          "label": "Is er een spouwmuur?",
+          "help": "Een spouw is de ruimte tussen twee muurbladen.",
+          "explain": "Een spouw is de ruimte tussen het buitenblad en het binnenblad van de muur. Je ziet die ruimte niet vanaf de buitenkant, maar soms wel bij een vensterbank of een opening. Is er een spouw, dan wordt de belasting bij voorkeur in het binnenblad opgenomen.",
+          "illustration": "assets/illustrations/cavity-wall.svg",
+          "illustrationCaption": "Twee muurbladen met daartussen de spouw.",
+          "optionsSource": "materials.cavityTypes"
+        },
+        {
+          "id": "insulation",
+          "type": "radio",
+          "required": true,
+          "label": "Is de gevel geïsoleerd, en waar?",
+          "help": "In de spouw, aan de buitenkant of aan de binnenkant.",
+          "explain": "Isolatie kan in de spouw zitten, aan de buitenzijde van de gevel of aan de binnenzijde van de woning. Vooral isolatie aan de buitenzijde maakt bevestigen complexer: de bevestiging moet door het isolatiepakket heen naar de dragende laag, met aandacht voor koudebruggen en waterdichting.",
+          "illustration": "assets/illustrations/insulation.svg",
+          "illustrationCaption": "Drie plekken waar isolatie kan zitten: in de spouw, buiten of binnen.",
+          "optionsSource": "materials.insulationTypes"
+        },
+        {
+          "id": "insulationMaterial",
+          "type": "radio",
+          "required": false,
+          "label": "Welk isolatiemateriaal is gebruikt?",
+          "help": "Onbekend? Kies 'Ik weet het niet'.",
+          "explain": "Het isolatiemateriaal bepaalt mede hoe een bevestiging door de isolatie kan worden gemaakt. Weet je het niet, dan noteren we dat als ontbrekende informatie.",
+          "showIf": {
+            "question": "insulation",
+            "in": [
+              "cavity",
+              "external",
+              "internal"
+            ]
+          },
+          "optionsSource": "materials.insulationMaterials"
+        },
+        {
+          "id": "backingMaterial",
+          "type": "radio",
+          "required": true,
+          "label": "Wat is de dragende laag achter de afwerking?",
+          "help": "De laag die het gewicht moet dragen.",
+          "explain": "Dit is de belangrijkste vraag van de check. De dragende laag is bijvoorbeeld beton, metselwerk of hout. Daar moet de bevestiging uiteindelijk de kracht van je gevelelement naar de woning overbrengen.",
+          "illustration": "assets/illustrations/backing-layer.svg",
+          "illustrationCaption": "De dragende laag achter afwerking en isolatie.",
+          "optionsSource": "materials.backingMaterials"
+        }
+      ],
+      "legend": [
+        {
+          "term": "Afwerking",
+          "text": "baksteen, stuc of panelen aan de buitenkant"
+        },
+        {
+          "term": "Spouw",
+          "text": "lucht- of isolatielaag tussen twee muurbladen"
+        },
+        {
+          "term": "Isolatie",
+          "text": "in de spouw of aan de buitenzijde"
+        },
+        {
+          "term": "Dragende laag",
+          "text": "beton, kalkzandsteen of hout; hier moet de kracht terechtkomen"
+        }
+      ]
+    },
+    {
+      "id": "conditie",
+      "title": "Staat van de gevel",
+      "intro": "Een gezonde gevel is de basis van elke bevestiging.",
+      "questions": [
+        {
+          "id": "cracks",
+          "type": "radio",
+          "required": true,
+          "label": "Zie je scheuren?",
+          "help": "Kleine haarscheurtjes zijn meestal onschuldig.",
+          "explain": "Fijne haarscheurtjes in stucwerk komen vaak voor. Een scheur waar een muntje in past, of een scheur die in een trapvorm loopt, is een signaal om een constructeur te laten kijken.",
+          "illustration": "assets/illustrations/cracks.svg",
+          "illustrationCaption": "Links een haarscheurtje in de afwerking, rechts een bredere scheur.",
+          "options": [
+            {
+              "value": "none",
+              "label": "Geen scheuren",
+              "description": "De gevel ziet er heel uit."
+            },
+            {
+              "value": "hairline",
+              "label": "Kleine haarscheurtjes",
+              "description": "Fijne scheurtjes in de afwerking."
+            },
+            {
+              "value": "visible",
+              "label": "Duidelijke scheuren",
+              "description": "Breder, of van vorm veranderend."
+            },
+            {
+              "value": "unknown",
+              "label": "Ik weet het niet"
+            }
+          ]
+        },
+        {
+          "id": "moisture",
+          "type": "radio",
+          "required": true,
+          "label": "Zie je vochtproblemen?",
+          "help": "Denk aan vochtplekken of witte aanslag.",
+          "explain": "Witte aanslag (uitbloeiing) of donkere plekken kunnen wijzen op vocht in de constructie. Vocht vermindert de hechting van veel bevestigingen.",
+          "illustration": "assets/illustrations/moisture.svg",
+          "illustrationCaption": "Vochtplekken en witte uitbloeiing op een gevel.",
+          "options": [
+            {
+              "value": "none",
+              "label": "Geen vochtproblemen",
+              "description": "De gevel is droog en egaal."
+            },
+            {
+              "value": "light",
+              "label": "Lichte plekken of aanslag",
+              "description": "Klein, bijvoorbeeld onder een vensterbank."
+            },
+            {
+              "value": "severe",
+              "label": "Duidelijke vochtproblemen",
+              "description": "Groot of terugkerend vocht."
+            },
+            {
+              "value": "unknown",
+              "label": "Ik weet het niet"
+            }
+          ]
+        },
+        {
+          "id": "looseMaterials",
+          "type": "radio",
+          "required": true,
+          "label": "Zitten er losse delen aan de gevel?",
+          "help": "Bijvoorbeeld los stucwerk, een losse steen of een kapotte voeg.",
+          "explain": "Losse of beschadigde delen betekenen dat de gevel op die plek minder betrouwbaar is. Herstel ze voordat je gaat boren.",
+          "options": [
+            {
+              "value": "none",
+              "label": "Nee, alles zit vast"
+            },
+            {
+              "value": "some",
+              "label": "Een enkel los deel"
+            },
+            {
+              "value": "many",
+              "label": "Meerdere losse delen"
+            },
+            {
+              "value": "unknown",
+              "label": "Ik weet het niet"
+            }
+          ]
+        },
+        {
+          "id": "condition",
+          "type": "radio",
+          "required": true,
+          "label": "Hoe is de algehele staat van de gevel?",
+          "help": "Je eigen indruk is bruikbaar.",
+          "explain": "Je eigen indruk telt mee, samen met de antwoorden hierboven. Bij zichtbare schade adviseren we altijd een beoordeling door een constructeur of gevelspecialist.",
+          "options": [
+            {
+              "value": "good",
+              "label": "Goed onderhouden",
+              "description": "Verzorgd en recent gecontroleerd."
+            },
+            {
+              "value": "reasonable",
+              "label": "Redelijk, met gebruikssporen",
+              "description": "Ouder, maar verder gezond."
+            },
+            {
+              "value": "poor",
+              "label": "Slecht onderhouden",
+              "description": "Zichtbaar achterstallig onderhoud."
+            },
+            {
+              "value": "unknown",
+              "label": "Ik weet het niet"
+            }
+          ]
+        },
+        {
+          "id": "photo",
+          "type": "file",
+          "required": false,
+          "accept": "image/jpeg,image/png,image/webp",
+          "label": "Foto van de gevel",
+          "help": "Optioneel. De foto blijft in je browser.",
+          "explain": "Je foto wordt niet geüpload of verstuurd en er is nog geen automatische foto-analyse. De foto is bedoeld om je eigen situatie te bekijken. Toegestaan: JPG, PNG of WebP tot 8 MB.",
+          "maxSizeMb": 8
+        }
+      ]
+    },
+    {
+      "id": "maatregel",
+      "title": "Maatregel",
+      "intro": "Kies wat je wilt toevoegen. Elke oplossing heeft eigen aandachtspunten.",
+      "questions": [
+        {
+          "id": "measure",
+          "type": "radio",
+          "required": true,
+          "label": "Welke maatregel wil je toevoegen?",
+          "help": "Deze drie maatregelen worden nu ondersteund.",
+          "explain": "Andere maatregelen, zoals grote plantenbakken, waterberging, groene daken, zonnepanelen en balkonoplossingen, volgen later. Die zijn nog niet onderzocht.",
+          "optionsSource": "recommendations.measures"
+        },
+        {
+          "id": "sunshadeType",
+          "type": "radio",
+          "required": true,
+          "label": "Wat voor zonnescherm?",
+          "help": "Een uitvalscherm steekt uit en vangt wind.",
+          "explain": "Een uitvalscherm steekt uit ten opzichte van de gevel en vangt daardoor wind. Een vast scherm dat plat tegen de gevel zit, werkt anders.",
+          "showIf": {
+            "question": "measure",
+            "in": [
+              "sunshade"
+            ]
+          },
+          "options": [
+            {
+              "value": "folding",
+              "label": "Uitvalscherm",
+              "description": "Doek op armen, wordt bij wind ingehaald."
+            },
+            {
+              "value": "fixed",
+              "label": "Vast scherm of luifel"
+            },
+            {
+              "value": "frame",
+              "label": "Doek op een frame"
+            },
+            {
+              "value": "unknown",
+              "label": "Ik weet het niet"
+            }
+          ]
+        },
+        {
+          "id": "sunshadeWidth",
+          "type": "radio",
+          "required": true,
+          "label": "Hoe breed wordt het scherm?",
+          "help": "Breder betekent meer windbelasting.",
+          "explain": "De breedte bepaalt hoeveel wind het scherm vangt. Een breed scherm belast de bevestiging meer dan een smal scherm.",
+          "showIf": {
+            "question": "measure",
+            "in": [
+              "sunshade"
+            ]
+          },
+          "options": [
+            {
+              "value": "small",
+              "label": "Kleiner dan 2 meter"
+            },
+            {
+              "value": "medium",
+              "label": "2 tot 4 meter"
+            },
+            {
+              "value": "large",
+              "label": "Groter dan 4 meter"
+            },
+            {
+              "value": "unknown",
+              "label": "Ik weet het niet"
+            }
+          ]
+        },
+        {
+          "id": "greenFacadeType",
+          "type": "radio",
+          "required": true,
+          "label": "Wat voor groene gevel?",
+          "help": "Klimplanten zijn licht, modules met substraat niet.",
+          "explain": "Klimplanten vanaf de grond geven weinig extra gewicht aan de gevel. Plantenbakken of cassettepanelen met substraat kunnen juist zwaar worden, zeker als ze nat zijn.",
+          "showIf": {
+            "question": "measure",
+            "in": [
+              "greenFacade"
+            ]
+          },
+          "options": [
+            {
+              "value": "climbers-ground",
+              "label": "Klimplanten vanaf de grond",
+              "description": "De planten groeien vanuit de volle grond."
+            },
+            {
+              "value": "climbers-wall",
+              "label": "Klimhulp aan de gevel",
+              "description": "Kabels, gaas of een frame aan de muur."
+            },
+            {
+              "value": "planters",
+              "label": "Plantenbakken of cassettes",
+              "description": "Groene modules met substraat en water."
+            },
+            {
+              "value": "unknown",
+              "label": "Ik weet het niet"
+            }
+          ]
+        },
+        {
+          "id": "greenFacadeWater",
+          "type": "radio",
+          "required": false,
+          "label": "Hoe komt de beplanting aan water?",
+          "help": "Optioneel. Irrigatie verhoogt het gewicht.",
+          "explain": "Een irrigatiesysteem of wateropslag verhoogt het gewicht en vraagt om een waterdichte doorvoer.",
+          "showIf": {
+            "question": "measure",
+            "in": [
+              "greenFacade"
+            ]
+          },
+          "options": [
+            {
+              "value": "rain",
+              "label": "Alleen regen"
+            },
+            {
+              "value": "manual",
+              "label": "Handmatig water geven"
+            },
+            {
+              "value": "irrigation",
+              "label": "Irrigatie of wateropslag"
+            },
+            {
+              "value": "unknown",
+              "label": "Ik weet het niet"
+            }
+          ]
+        },
+        {
+          "id": "slatMounting",
+          "type": "radio",
+          "required": true,
+          "label": "Hoe worden de latten gemonteerd?",
+          "help": "Direct op de gevel of op een regelwerk met afstand.",
+          "explain": "Met een regelwerk op afstand blijft ventilatie achter de latten mogelijk, zodat de gevel kan drogen.",
+          "showIf": {
+            "question": "measure",
+            "in": [
+              "timberSlats"
+            ]
+          },
+          "options": [
+            {
+              "value": "direct",
+              "label": "Direct op de gevel"
+            },
+            {
+              "value": "battens",
+              "label": "Op een regelwerk met afstand"
+            },
+            {
+              "value": "unknown",
+              "label": "Ik weet het niet"
+            }
+          ]
+        },
+        {
+          "id": "slatCoverage",
+          "type": "radio",
+          "required": true,
+          "label": "Over welk deel van de gevel?",
+          "help": "Een klein deel geeft minder windbelasting.",
+          "explain": "Een klein deel van de gevel geeft minder windbelasting dan een scherm over de volledige hoogte.",
+          "showIf": {
+            "question": "measure",
+            "in": [
+              "timberSlats"
+            ]
+          },
+          "options": [
+            {
+              "value": "partial",
+              "label": "Een deel van de gevel"
+            },
+            {
+              "value": "full",
+              "label": "De hele gevel"
+            },
+            {
+              "value": "unknown",
+              "label": "Ik weet het niet"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "overzicht",
+      "title": "Overzicht",
+      "intro": "Controleer je antwoorden. Je kunt elk onderdeel nog aanpassen.",
+      "summary": true,
+      "questions": []
+    }
+  ]
+}

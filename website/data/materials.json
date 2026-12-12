@@ -1,0 +1,359 @@
+{
+  "meta": {
+    "version": "0.1.0",
+    "updated": "2026-12-04",
+    "purpose": "Catalogue of facade layers, insulation and structural backing materials. This file is the single source of truth for technical material data. The questionnaire (data/questions.json) only references these ids, so labels and descriptions are never duplicated.",
+    "validationNote": "Every engineering value in this file is deliberately null. Nothing here is a validated structural value. Replace null with validated data (and update validationStatus + sources) only after our own research, testing or an official source has been documented.",
+    "sources": [
+      {
+        "id": "marktonderzoek",
+        "title": "Marktonderzoek gevelbevestiging Nederland (eigen projectdocument)",
+        "url": "https://github.com/ayamkepencet/Minor-digi-casus-3/blob/d70401378ebb171c083258d7de8524e6c91dbc1d/verbinding/gevelbevestiging_marktonderzoek_nederland.md",
+        "note": "Interne marktverkenning in de repository (link vastgezet op een commit). Bevat geen gevalideerde capaciteiten."
+      },
+      {
+        "id": "iplo",
+        "title": "IPLO - Vergunningvrije kozijnen en gevelpanelen",
+        "url": "https://iplo.nl/thema/bouw/bouwen-vergunning-melding/kozijnen-gevelpanelen/",
+        "note": "Permit information for facade changes. Always verify in the Omgevingsloket."
+      }
+    ]
+  },
+  "finishMaterials": [
+    {
+      "id": "brickwork",
+      "label": "Baksteen / metselwerk",
+      "description": "Zichtbaar metselwerk van baksteen of kalkzandsteen.",
+      "note": "Het buitenblad is meestal niet de dragende laag. De belasting moet naar het binnenspouwblad of de draagconstructie worden overgebracht.",
+      "maxAdditionalWeightKgPerM2": null,
+      "validationStatus": "unvalidated"
+    },
+    {
+      "id": "plaster",
+      "label": "Stucwerk of pleister",
+      "description": "Een gestucte of gepleisterde buitenafwerking.",
+      "note": "Achter stucwerk kan van alles zitten: metselwerk, isolatie of een afwerklaag. De afwerking zelf is niet bedoeld om krachten op te nemen.",
+      "maxAdditionalWeightKgPerM2": null,
+      "validationStatus": "unvalidated"
+    },
+    {
+      "id": "timber-cladding",
+      "label": "Houten gevelbekleding",
+      "description": "Houten delen of planken.",
+      "note": "De zichtbare planken zijn vaak op een regelwerk gemonteerd. Dat regelwerk is niet automatisch geschikt als bevestigingspunt.",
+      "maxAdditionalWeightKgPerM2": null,
+      "validationStatus": "unvalidated"
+    },
+    {
+      "id": "panel-cladding",
+      "label": "Panelen (composiet, vezelcement of metaal)",
+      "description": "Grote panelen, bijvoorbeeld vezelcement of composiet.",
+      "note": "Panelen hebben meestal een eigen achterconstructie. Bevestiging door het paneel heen is alleen mogelijk als die achterconstructie dat kan dragen.",
+      "maxAdditionalWeightKgPerM2": null,
+      "validationStatus": "unvalidated"
+    },
+    {
+      "id": "other",
+      "label": "Anders, namelijk ...",
+      "description": "Een afwerking die niet in de lijst staat.",
+      "note": "Bij een afwijkende afwerking is een constructieve beoordeling van de bestaande opbouw nodig.",
+      "maxAdditionalWeightKgPerM2": null,
+      "validationStatus": "unvalidated"
+    },
+    {
+      "id": "unknown",
+      "label": "Ik weet het niet",
+      "description": "Je weet het niet of je twijfelt.",
+      "note": "Zonder duidelijkheid over de buitenste laag kan geen betrouwbaar bevestigingsadvies worden gegeven.",
+      "maxAdditionalWeightKgPerM2": null,
+      "validationStatus": "unvalidated"
+    }
+  ],
+  "cavityTypes": [
+    {
+      "id": "cavity",
+      "label": "Ja, er is een spouwmuur",
+      "description": "Ruimte tussen twee muurbladen.",
+      "note": "Bij een spouwmuur wordt de belasting bij voorkeur in het binnenblad opgenomen. Het buitenblad is daar niet automatisch sterk genoeg voor.",
+      "maxAdditionalWeightKgPerM2": null,
+      "validationStatus": "unvalidated"
+    },
+    {
+      "id": "solid",
+      "label": "Nee, de gevel lijkt massief",
+      "description": "Eén laag, bijvoorbeeld massief metselwerk of beton.",
+      "note": "Ook bij een massieve gevel moet de kwaliteit van het materiaal worden vastgesteld voordat bevestigingen worden gekozen.",
+      "maxAdditionalWeightKgPerM2": null,
+      "validationStatus": "unvalidated"
+    },
+    {
+      "id": "unknown",
+      "label": "Ik weet het niet",
+      "description": "Je weet het niet of je twijfelt.",
+      "note": "De aanwezigheid van een spouw bepaalt waar de belasting kan worden opgenomen. Dit moet worden vastgesteld.",
+      "maxAdditionalWeightKgPerM2": null,
+      "validationStatus": "unvalidated"
+    }
+  ],
+  "insulationTypes": [
+    {
+      "id": "none",
+      "label": "Geen isolatie in de gevel",
+      "description": "Niet geïsoleerd of niets gevonden.",
+      "note": "Geen isolatie betekent ook geen isolatielaag waar de bevestiging doorheen moet.",
+      "maxAdditionalWeightKgPerM2": null,
+      "validationStatus": "unvalidated"
+    },
+    {
+      "id": "cavity",
+      "label": "Isolatie in de spouw",
+      "description": "Ruimte tussen buitenblad en binnenblad.",
+      "note": "Bij spouwisolatie moet de bevestiging door of langs de isolatie naar het draagkrachtige blad.",
+      "maxAdditionalWeightKgPerM2": null,
+      "validationStatus": "unvalidated"
+    },
+    {
+      "id": "external",
+      "label": "Buitengevelisolatie (isolatie aan de buitenkant)",
+      "description": "Isolatiepakket aan de buitenzijde (vaak ETICS).",
+      "note": "Dit is een complexe situatie: afstandsmontage, koudebrugonderbreking en waterdichting moeten alle drie kloppen.",
+      "maxAdditionalWeightKgPerM2": null,
+      "validationStatus": "unvalidated"
+    },
+    {
+      "id": "internal",
+      "label": "Binnenisolatie",
+      "description": "Isolatie aan de binnenzijde van de woning.",
+      "note": "Bij binnenisolatie blijft de bestaande gevel de buitenste laag. De bevestiging gaat dan door de bestaande constructie.",
+      "maxAdditionalWeightKgPerM2": null,
+      "validationStatus": "unvalidated"
+    },
+    {
+      "id": "unknown",
+      "label": "Ik weet het niet",
+      "description": "Je weet het niet of je twijfelt.",
+      "note": "Onbekende isolatie maakt de opbouw van de gevel onzeker. Dat moet eerst worden onderzocht.",
+      "maxAdditionalWeightKgPerM2": null,
+      "validationStatus": "unvalidated"
+    }
+  ],
+  "insulationMaterials": [
+    {
+      "id": "mineral-wool",
+      "label": "Minerale wol",
+      "description": "Glaswol of steenwol.",
+      "maxAdditionalWeightKgPerM2": null,
+      "validationStatus": "unvalidated"
+    },
+    {
+      "id": "eps",
+      "label": "EPS / piepschuim",
+      "description": "Witte of grijze schuimplaten.",
+      "maxAdditionalWeightKgPerM2": null,
+      "validationStatus": "unvalidated"
+    },
+    {
+      "id": "pir",
+      "label": "PIR / PUR",
+      "description": "Hard schuimplaat met een vaste structuur.",
+      "maxAdditionalWeightKgPerM2": null,
+      "validationStatus": "unvalidated"
+    },
+    {
+      "id": "bio-based",
+      "label": "Bio-based isolatie",
+      "description": "Bijvoorbeeld houtvezel, vlas of hennep.",
+      "maxAdditionalWeightKgPerM2": null,
+      "validationStatus": "unvalidated"
+    },
+    {
+      "id": "other",
+      "label": "Anders, namelijk ...",
+      "description": "Een afwerking die niet in de lijst staat.",
+      "maxAdditionalWeightKgPerM2": null,
+      "validationStatus": "unvalidated"
+    },
+    {
+      "id": "unknown",
+      "label": "Ik weet het niet",
+      "description": "Je weet het niet of je twijfelt.",
+      "maxAdditionalWeightKgPerM2": null,
+      "validationStatus": "unvalidated"
+    }
+  ],
+  "backingMaterials": [
+    {
+      "id": "concrete",
+      "label": "Beton",
+      "description": "Betonnen wand of binnenspouwblad.",
+      "note": "Beton is vaak een gunstige ondergrond, maar kwaliteit, dikte en randafstanden moeten worden vastgesteld.",
+      "engineeringAttention": "medium",
+      "requiredResearch": [
+        "Betonkwaliteit en dikte van de wand vaststellen.",
+        "Trek- en afschuifproeven op de daadwerkelijke ondergrond.",
+        "Rand- en hart-op-hartafstanden bepalen."
+      ],
+      "maxAdditionalWeightKgPerM2": null,
+      "validationStatus": "unvalidated"
+    },
+    {
+      "id": "solid-brick",
+      "label": "Volle baksteen / massief metselwerk",
+      "description": "Metselwerk zonder holle kamers.",
+      "note": "De kwaliteit van de steen en de mortel is bepalend. Oud metselwerk kan minder sterk zijn dan het eruitziet.",
+      "engineeringAttention": "medium",
+      "requiredResearch": [
+        "Steensoort, mortelkwaliteit en staat van het metselwerk vaststellen.",
+        "Trek- en afschuifproeven in de daadwerkelijke steen.",
+        "Vaststellen of bevestiging in steen of in de voeg gebeurt."
+      ],
+      "maxAdditionalWeightKgPerM2": null,
+      "validationStatus": "unvalidated"
+    },
+    {
+      "id": "perforated-brick",
+      "label": "Holle / geperforeerde baksteen",
+      "description": "Baksteen met holle kamers (na circa 1970).",
+      "note": "Holle stenen geven minder grip. Een bevestiging die in volle steen werkt, is hier niet automatisch geschikt.",
+      "engineeringAttention": "high",
+      "requiredResearch": [
+        "Steenconfiguratie en kamerverdeling vaststellen.",
+        "Geschikte verankeringsprincipes voor holle steen onderzoeken en testen.",
+        "Toegestane belasting per bevestigingspunt bepalen."
+      ],
+      "maxAdditionalWeightKgPerM2": null,
+      "validationStatus": "unvalidated"
+    },
+    {
+      "id": "calcium-silicate",
+      "label": "Kalkzandsteen",
+      "description": "Blokkenwand van kalkzandsteen.",
+      "note": "Kalkzandsteen is dicht en relatief maatvast, maar de geschikte bevestiging verschilt van baksteen.",
+      "engineeringAttention": "medium",
+      "requiredResearch": [
+        "Blokdikte en kwaliteit vaststellen.",
+        "Geschikte bevestigingsmiddelen voor kalkzandsteen valideren."
+      ],
+      "maxAdditionalWeightKgPerM2": null,
+      "validationStatus": "unvalidated"
+    },
+    {
+      "id": "aerated-concrete",
+      "label": "Cellenbeton (gasbeton)",
+      "description": "Licht, poreus blokkenmateriaal.",
+      "note": "Cellenbeton is poreus en heeft een lage dichtheid. De toegestane belasting per bevestigingspunt is daardoor beperkt.",
+      "engineeringAttention": "high",
+      "requiredResearch": [
+        "Materiaalklasse van het cellenbeton vaststellen.",
+        "Maximaal toelaatbare belasting per bevestigingspunt bepalen.",
+        "Grote of uitkragende elementen hier voorlopig uitsluiten."
+      ],
+      "maxAdditionalWeightKgPerM2": null,
+      "validationStatus": "unvalidated"
+    },
+    {
+      "id": "timber-frame",
+      "label": "Houtskeletbouw",
+      "description": "Houten stijlen met plaatmateriaal.",
+      "note": "De bevestiging moet in de stijlen of in een aantoonbaar constructieve plaat komen. Willekeurig in de gevelplaat schroeven is riskant.",
+      "engineeringAttention": "high",
+      "requiredResearch": [
+        "Positie, afmeting en kwaliteit van de stijlen vaststellen.",
+        "Vaststellen welk plaatmateriaal en welke dikte is toegepast.",
+        "Bevestigingsmiddelen en belastingen voor hout valideren."
+      ],
+      "maxAdditionalWeightKgPerM2": null,
+      "validationStatus": "unvalidated"
+    },
+    {
+      "id": "none",
+      "label": "Geen dragende achterconstructie bekend",
+      "description": "Alleen isolatie of een niet-dragende laag.",
+      "note": "Zonder dragende laag kan een bevestiging de belasting niet veilig naar de woning overbrengen.",
+      "engineeringAttention": "high",
+      "requiredResearch": [
+        "Vaststellen of er alsnog een dragende constructie aanwezig is (bijvoorbeeld een binnenspouwblad).",
+        "Beoordeling door een constructeur."
+      ],
+      "maxAdditionalWeightKgPerM2": null,
+      "validationStatus": "unvalidated"
+    },
+    {
+      "id": "unknown",
+      "label": "Ik weet het niet",
+      "description": "Je weet het niet of je twijfelt.",
+      "note": "De dragende laag is het belangrijkste gegeven voor elke bevestiging. Zonder dat gegeven is geen advies mogelijk.",
+      "engineeringAttention": "high",
+      "requiredResearch": [
+        "Gevelopbouw vaststellen (bijvoorbeeld met een endoscoop of door een constructeur).",
+        "Draagkrachtige laag en bevestigingsprincipes bepalen."
+      ],
+      "maxAdditionalWeightKgPerM2": null,
+      "validationStatus": "unvalidated"
+    }
+  ],
+  "buildingTypes": [
+    {
+      "id": "terraced",
+      "label": "Tussenwoning",
+      "description": "Eén van de woningen in een rij."
+    },
+    {
+      "id": "corner",
+      "label": "Hoekwoning",
+      "description": "Een woning aan het einde van een rij."
+    },
+    {
+      "id": "semi-detached",
+      "label": "Twee-onder-een-kapwoning",
+      "description": "Een woning die één muur deelt met de buren."
+    },
+    {
+      "id": "detached",
+      "label": "Vrijstaande woning",
+      "description": "Een woning die geen muren deelt."
+    },
+    {
+      "id": "apartment",
+      "label": "Appartement",
+      "description": "Een woning in een gebouw met meerdere eigenaren (VvE)."
+    },
+    {
+      "id": "other",
+      "label": "Anders, namelijk ...",
+      "description": "Een afwerking die niet in de lijst staat."
+    }
+  ],
+  "constructionYears": [
+    {
+      "id": "before-1945",
+      "label": "Voor 1945",
+      "description": "Vaak massieve muren, soms met een vroege spouw."
+    },
+    {
+      "id": "1945-1975",
+      "label": "1945 - 1975",
+      "description": "Veel naoorlogse woningen, vaak met een eerste spouwmuur."
+    },
+    {
+      "id": "1975-1992",
+      "label": "1975 - 1992",
+      "description": "Spouwisolatie en geperforeerde baksteen komen veel voor."
+    },
+    {
+      "id": "1992-2010",
+      "label": "1992 - 2010",
+      "description": "Sterk geïsoleerde gevels, vaak met nieuwe materialen."
+    },
+    {
+      "id": "after-2010",
+      "label": "Na 2010",
+      "description": "Zeer goed geïsoleerde, vaak prefab gevels."
+    },
+    {
+      "id": "unknown",
+      "label": "Ik weet het niet",
+      "description": "Je weet het niet of je twijfelt."
+    }
+  ]
+}

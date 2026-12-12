@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 160" role="img" aria-labelledby="t">
+  <title id="t">Twee gevelstukken: links fijne haarscheuren in de afwerking, rechts een bredere scheur.</title>
+  <defs>
+    <pattern id="cr-brick" width="22" height="14" patternUnits="userSpaceOnUse">
+      <rect width="22" height="14" fill="#E3C39B" opacity=".4"/>
+      <path d="M0 0H22M0 7H22M11 0V7M0 7V14M22 7V14" stroke="#C79062" stroke-width="0.9"/>
+    </pattern>
+  </defs>
+  <rect width="440" height="160" fill="#F7F4EC"/>
+
+  <rect x="40" y="26" width="150" height="108" fill="url(#cr-brick)" stroke="#26332B" stroke-width="2"/>
+  <path d="M92 30l5 22-8 16 6 18-5 16 7 16" stroke="#C58A3D" stroke-width="1.5" fill="none"/>
+
+  <rect x="250" y="26" width="150" height="108" fill="url(#cr-brick)" stroke="#26332B" stroke-width="2"/>
+  <path d="M300 30l9 24-13 15 11 20-14 17 9 28" stroke="#97302A" stroke-width="3" fill="none"/>
+</svg>

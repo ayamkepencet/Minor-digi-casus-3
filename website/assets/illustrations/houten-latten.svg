@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-labelledby="t">
+  <title id="t">Horizontale houten latten op een regelwerk, met ventilatie achter de latten.</title>
+  <rect width="320" height="200" fill="#F7F4EC"/>
+  <rect x="34" y="32" width="252" height="152" fill="#EFEAD9" stroke="#26332B" stroke-width="2"/>
+
+  <!-- vertical battens behind the slats -->
+  <g fill="#E3C39B" stroke="#26332B" stroke-width="1.1" opacity=".95">
+    <rect x="66" y="48" width="10" height="112"/>
+    <rect x="146" y="48" width="10" height="112"/>
+    <rect x="226" y="48" width="10" height="112"/>
+  </g>
+
+  <!-- horizontal slats -->
+  <g fill="#C08A53" stroke="#26332B" stroke-width="1.4">
+    <rect x="44" y="52" width="228" height="13" rx="2"/>
+    <rect x="44" y="84" width="228" height="13" rx="2"/>
+    <rect x="44" y="116" width="228" height="13" rx="2"/>
+    <rect x="44" y="148" width="228" height="13" rx="2"/>
+  </g>
+
+  <!-- ventilation arrows -->
+  <g stroke="#3C6B4C" stroke-width="1.8" fill="none">
+    <path d="M272 74h24"/><path d="M289 70l8 4-8 4" fill="#3C6B4C" stroke="none"/>
+    <path d="M272 106h24"/><path d="M289 102l8 4-8 4" fill="#3C6B4C" stroke="none"/>
+  </g>
+</svg>
