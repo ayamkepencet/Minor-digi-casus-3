@@ -1,0 +1,803 @@
+{
+  "meta": {
+    "version": "0.1.0",
+    "updated": "2026-12-04",
+    "purpose": "All assessment rules and recommendation templates. This file is the single source of truth for the assessment engine (js/assessment.js). The interface contains no engineering values: it only renders what is described here.",
+    "validationNote": "This is prototype content. No value in this file is validated engineering data. Every capacity, weight or anchor specification is null and is displayed as 'Nog niet vastgesteld'. Only replace null with a number after documented research, testing or an official source, and update validationStatus and sources in the same change.",
+    "prototypeDecision": "Standardised recommendations instead of structural calculations. This is a temporary development decision: the engine returns a template per measure plus traceable conditions, so real calculations can replace the templates later without rebuilding the interface.",
+    "sources": [
+      {
+        "id": "marktonderzoek",
+        "title": "Marktonderzoek gevelbevestiging Nederland (eigen projectdocument)",
+        "url": "https://github.com/ayamkepencet/Minor-digi-casus-3/blob/d70401378ebb171c083258d7de8524e6c91dbc1d/verbinding/gevelbevestiging_marktonderzoek_nederland.md",
+        "note": "Interne marktverkenning in de repository (link vastgezet op een commit). Bevat geen gevalideerde capaciteiten."
+      },
+      {
+        "id": "iplo",
+        "title": "IPLO - Vergunningvrije kozijnen en gevelpanelen",
+        "url": "https://iplo.nl/thema/bouw/bouwen-vergunning-melding/kozijnen-gevelpanelen/",
+        "note": "Vergunninginformatie voor gevelwijzigingen. Laat de gebruiker altijd zelf de Vergunningcheck in het Omgevingsloket doen."
+      },
+      {
+        "id": "nen6068",
+        "title": "NEN 6068 - Bepaling branddoorslag en brandoverslag",
+        "url": "https://www.nen.nl/nen-6068-2020-a1-2024-nl-330148",
+        "note": "Brandveiligheid van gevels. Relevant voor toegevoegde gevelmaterialen."
+      },
+      {
+        "id": "fischer-thermax",
+        "title": "fischer TherMax II - afstandsmontage door buitengevelisolatie",
+        "url": "https://www.fischer.nl/nl-nl/producten/innovaties/thermax-ii",
+        "note": "Technische benchmark voor afstandsmontage. Geen onderdeel van ons product."
+      }
+    ]
+  },
+  "statuses": {
+    "possible": {
+      "label": "Mogelijk geschikt",
+      "short": "Op basis van je antwoorden lijkt jouw situatie binnen de groep toepassingen te vallen die wij als eerste onderzoeken.",
+      "description": "Let op: dit is geen constructieve goedkeuring. Er is nog geen belastingberekening uitgevoerd en er zijn nog geen bevestigingsmiddelen gevalideerd. Laat de definitieve bevestiging altijd beoordelen door een constructeur of bevestigingsspecialist."
+    },
+    "research": {
+      "label": "Nader onderzoek nodig",
+      "short": "Er ontbreekt informatie of er is een aandachtspunt dat eerst moet worden onderzocht.",
+      "description": "Je situatie valt nog niet met zekerheid in een onderzochte categorie. Dat betekent niet automatisch dat jouw plan onmogelijk is: het betekent dat er eerst informatie of een constructieve beoordeling nodig is."
+    },
+    "unsuitable": {
+      "label": "Ongeschikt op basis van de beschikbare informatie",
+      "short": "Met de antwoorden die je hebt gegeven, kunnen wij geen veilige bevestiging onderbouwen.",
+      "description": "Dit oordeel gaat over de beschikbare informatie, niet over een definitieve bouwkundige afkeuring. Laat de situatie beoordelen door een constructeur: soms is er toch een dragende laag of een andere oplossing mogelijk."
+    }
+  },
+  "defaultStatus": "research",
+  "fixedValues": {
+    "notDetermined": "Nog niet vastgesteld",
+    "researchRequired": "Nader constructief onderzoek nodig",
+    "notApplicable": "Niet van toepassing"
+  },
+  "rules": [
+    {
+      "id": "no-load-bearing-backing",
+      "priority": 10,
+      "status": "unsuitable",
+      "title": "Geen dragende achterconstructie bekend",
+      "reasonKey": "no-load-bearing-backing",
+      "answerIds": [
+        "backingMaterial"
+      ],
+      "warnings": [
+        "no-load-bearing"
+      ],
+      "when": {
+        "backingMaterial": {
+          "in": [
+            "none"
+          ]
+        }
+      }
+    },
+    {
+      "id": "visible-damage",
+      "priority": 15,
+      "status": "research",
+      "title": "Zichtbare schade aan de gevel",
+      "reasonKey": "visible-damage",
+      "answerIds": [
+        "cracks",
+        "moisture",
+        "looseMaterials",
+        "condition"
+      ],
+      "warnings": [
+        "damage-inspection"
+      ],
+      "flags": {
+        "professionalInspectionRequired": true
+      },
+      "when": {
+        "matchesAny": [
+          {
+            "question": "cracks",
+            "in": [
+              "visible"
+            ]
+          },
+          {
+            "question": "moisture",
+            "in": [
+              "severe"
+            ]
+          },
+          {
+            "question": "looseMaterials",
+            "in": [
+              "many"
+            ]
+          },
+          {
+            "question": "condition",
+            "in": [
+              "poor"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "unknown-backing",
+      "priority": 20,
+      "status": "research",
+      "title": "Dragende laag onbekend",
+      "reasonKey": "unknown-backing",
+      "answerIds": [
+        "backingMaterial"
+      ],
+      "warnings": [
+        "unknown-substrate"
+      ],
+      "flags": {
+        "missingInformation": [
+          "backingMaterial"
+        ]
+      },
+      "when": {
+        "backingMaterial": {
+          "in": [
+            "unknown"
+          ]
+        }
+      }
+    },
+    {
+      "id": "external-insulation",
+      "priority": 25,
+      "status": "research",
+      "title": "Buitengevelisolatie (ETICS)",
+      "reasonKey": "external-insulation",
+      "answerIds": [
+        "insulation"
+      ],
+      "warnings": [
+        "etics-complexity"
+      ],
+      "when": {
+        "insulation": {
+          "in": [
+            "external"
+          ]
+        }
+      }
+    },
+    {
+      "id": "cantilever-measure",
+      "priority": 30,
+      "status": "research",
+      "title": "Uitkragend element (zonnescherm)",
+      "reasonKey": "cantilever-measure",
+      "answerIds": [
+        "measure",
+        "sunshadeType"
+      ],
+      "warnings": [
+        "heavy-cantilever"
+      ],
+      "when": {
+        "measure": {
+          "in": [
+            "sunshade"
+          ]
+        }
+      }
+    },
+    {
+      "id": "green-wall-substrate",
+      "priority": 32,
+      "status": "research",
+      "title": "Groene modules met substraat en water",
+      "reasonKey": "green-wall-substrate",
+      "answerIds": [
+        "greenFacadeType",
+        "greenFacadeWater"
+      ],
+      "warnings": [
+        "green-water"
+      ],
+      "when": {
+        "measure": {
+          "in": [
+            "greenFacade"
+          ]
+        },
+        "greenFacadeType": {
+          "in": [
+            "planters",
+            "unknown"
+          ]
+        }
+      }
+    },
+    {
+      "id": "timber-frame-substrate",
+      "priority": 35,
+      "status": "research",
+      "title": "Houtskeletbouw: positie van stijlen onbekend",
+      "reasonKey": "timber-frame-substrate",
+      "answerIds": [
+        "backingMaterial"
+      ],
+      "warnings": [
+        "timber-frame-stud"
+      ],
+      "when": {
+        "backingMaterial": {
+          "in": [
+            "timber-frame"
+          ]
+        }
+      }
+    },
+    {
+      "id": "unknown-layer-information",
+      "priority": 45,
+      "status": "research",
+      "title": "Onbekende gevelopbouw",
+      "reasonKey": "unknown-layer-information",
+      "answerIds": [
+        "exteriorFinish",
+        "cavity",
+        "insulation"
+      ],
+      "warnings": [
+        "unknown-substrate"
+      ],
+      "flags": {
+        "missingInformation": [
+          "exteriorFinish",
+          "cavity",
+          "insulation"
+        ]
+      },
+      "when": {
+        "matchesAny": [
+          {
+            "question": "exteriorFinish",
+            "in": [
+              "unknown"
+            ]
+          },
+          {
+            "question": "cavity",
+            "in": [
+              "unknown"
+            ]
+          },
+          {
+            "question": "insulation",
+            "in": [
+              "unknown"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "apartment-vve",
+      "priority": 55,
+      "status": null,
+      "title": "Appartement: toestemming van de VvE",
+      "reasonKey": "apartment-vve",
+      "answerIds": [
+        "buildingType"
+      ],
+      "warnings": [
+        "vve-permission"
+      ],
+      "when": {
+        "buildingType": {
+          "in": [
+            "apartment"
+          ]
+        }
+      }
+    },
+    {
+      "id": "minor-damage",
+      "priority": 58,
+      "status": null,
+      "title": "Kleine gebreken aan de gevel",
+      "reasonKey": "minor-damage",
+      "answerIds": [
+        "cracks",
+        "moisture",
+        "looseMaterials"
+      ],
+      "warnings": [
+        "minor-damage"
+      ],
+      "when": {
+        "matchesAny": [
+          {
+            "question": "cracks",
+            "in": [
+              "hairline"
+            ]
+          },
+          {
+            "question": "moisture",
+            "in": [
+              "light"
+            ]
+          },
+          {
+            "question": "looseMaterials",
+            "in": [
+              "some"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "supported-light-measure",
+      "priority": 50,
+      "status": "possible",
+      "title": "Lichte maatregel op een bekende, veelvoorkomende ondergrond",
+      "reasonKey": "supported-light-measure",
+      "answerIds": [
+        "measure",
+        "backingMaterial",
+        "cavity"
+      ],
+      "warnings": [
+        "not-validated"
+      ],
+      "when": {
+        "measure": {
+          "in": [
+            "greenFacade",
+            "timberSlats"
+          ]
+        },
+        "backingMaterial": {
+          "in": [
+            "concrete",
+            "solid-brick",
+            "calcium-silicate",
+            "perforated-brick",
+            "aerated-concrete",
+            "timber-frame"
+          ]
+        },
+        "cavity": {
+          "notIn": [
+            "unknown"
+          ]
+        },
+        "insulation": {
+          "notIn": [
+            "unknown"
+          ]
+        }
+      }
+    }
+  ],
+  "reasons": {
+    "no-load-bearing-backing": {
+      "title": "Er is geen dragende laag bekend",
+      "text": "Je gaf aan dat achter de afwerking alleen isolatie of een niet-dragende laag zit. Een bevestiging moet de belasting van het gevelelement naar de draagconstructie van de woning overbrengen. Zonder dragende laag kan dat niet worden onderbouwd. Laat een constructeur de werkelijke opbouw vaststellen: soms blijkt er toch een dragend binnenspouwblad aanwezig."
+    },
+    "visible-damage": {
+      "title": "De gevel heeft zichtbare schade",
+      "text": "Je meldde duidelijke scheuren, ernstige vochtproblemen, meerdere losse delen of een slecht onderhouden gevel. In een beschadigde gevel kan een bevestiging minder grip hebben en kan schade verergeren. Laat de gevel eerst beoordelen door een constructeur of gevelspecialist."
+    },
+    "unknown-backing": {
+      "title": "De dragende laag is onbekend",
+      "text": "De dragende laag bepaalt welk bevestigingsprincipe mogelijk is. Omdat je aangaf dit niet te weten, kan er nog geen bevestigingsmethode worden gekozen. Met een endoscoop, bouwtekening of opname door een constructeur kan dit alsnog worden vastgesteld."
+    },
+    "external-insulation": {
+      "title": "Buitengevelisolatie vraagt om een aparte aanpak",
+      "text": "Bij buitengevelisolatie (zoals ETICS) moet de bevestiging door het isolatiepakket heen naar de dragende laag, met een thermische onderbreking en een waterdichte doorvoer. Dat is een complexe detailsituatie die nog niet is uitgewerkt in onze prototyping-fase."
+    },
+    "cantilever-measure": {
+      "title": "Een zonnescherm belast de bevestiging op buiging",
+      "text": "Een uitkragend scherm vangt wind en zet daardoor een groot moment op de bevestigingspunten. Deze belasting kan niet met een standaardadvies worden afgedekt: er is een berekening per situatie nodig."
+    },
+    "green-wall-substrate": {
+      "title": "Groene modules worden zwaar door substraat en water",
+      "text": "Plantenbakken en cassettepanelen met substraat kunnen nat veel zwaarder zijn dan droog. Omdat het werkelijke natte gewicht en de waterhuishouding nog niet zijn onderzocht, kunnen wij hier geen gewichtsadvies voor geven."
+    },
+    "timber-frame-substrate": {
+      "title": "Bij houtskeletbouw is de positie van de stijlen bepalend",
+      "text": "In houtskeletbouw mag niet willekeurig in de gevelplaat worden bevestigd: de bevestiging moet in de stijlen of in een aantoonbaar constructieve plaat komen. De stijlposities en het plaatmateriaal moeten eerst worden vastgesteld."
+    },
+    "unknown-layer-information": {
+      "title": "Niet alle gegevens over de opbouw zijn bekend",
+      "text": "Voor een betrouwbaar advies zijn de buitenste afwerking, de aanwezigheid van een spouw, de isolatie en de dragende laag allemaal nodig. Minimaal een van deze gegevens ontbreekt, waardoor de belastingafdracht niet kan worden beoordeeld."
+    },
+    "apartment-vve": {
+      "title": "De buitenmuur is gemeenschappelijk eigendom",
+      "text": "Bij een appartement is de gevel meestal onderdeel van de gemeenschappelijke delen van het gebouw. Je mag daar niet zonder toestemming in boren. Controleer de splitsingsakte en het huishoudelijk reglement, en vraag toestemming aan de VvE voordat je iets aan de gevel bevestigt."
+    },
+    "minor-damage": {
+      "title": "Kleine gebreken eerst herstellen",
+      "text": "Kleine scheurtjes, een enkele vochtplek of een los deel zijn op zichzelf geen reden om je plan te laten vallen. Ze zijn wel een signaal: herstel deze punten voordat je gaat boren, zodat het gebrek niet erger wordt en de bevestiging niet in een verzwakte plek terechtkomt."
+    },
+    "supported-light-measure": {
+      "title": "Deze combinatie hoort bij de lichte toepassingen die wij als eerste onderzoeken",
+      "text": "Je koos een relatief licht gevelelement en een ondergrond die in ons onderzoek voorkomt. Daarmee valt jouw situatie in de eerste onderzoeksgroep. Dit is een indicatie, geen goedkeuring: de bevestigingsmiddelen, het maximale gewicht en de waterdichting zijn nog niet vastgesteld."
+    }
+  },
+  "warnings": {
+    "no-load-bearing": {
+      "severity": "high",
+      "title": "Geen veilige belastingafdracht mogelijk",
+      "text": "Zonder dragende laag kan een bevestiging de belasting niet naar de woning overbrengen. Bevestig hier niets aan zonder beoordeling door een constructeur."
+    },
+    "damage-inspection": {
+      "severity": "high",
+      "title": "Laat de gevel eerst inspecteren",
+      "text": "Bij zichtbare schade adviseren wij om de gevel te laten beoordelen door een constructeur of gevelspecialist voordat je bevestigingspunten aanbrengt."
+    },
+    "unknown-substrate": {
+      "severity": "medium",
+      "title": "Ondergrond nog niet vastgesteld",
+      "text": "Zonder vastgestelde ondergrond kan geen bevestigingsmiddel worden gekozen. Boor niet op goed geluk in de gevel."
+    },
+    "etics-complexity": {
+      "severity": "high",
+      "title": "Afstandsmontage, koudebrug en waterdichting",
+      "text": "Bij gevels met buitengevelisolatie moeten koudebruggen, waterinfiltratie en de lastafdracht in samenhang worden ontworpen. Dit valt buiten deze prototypeversie."
+    },
+    "heavy-cantilever": {
+      "severity": "medium",
+      "title": "Uitkragende belasting door wind",
+      "text": "Een uitstekend scherm vangt wind. De bevestiging en de ondergrond moeten op die kracht worden berekend."
+    },
+    "green-water": {
+      "severity": "medium",
+      "title": "Nat gewicht en waterdichting",
+      "text": "Substraat en water kunnen het gewicht sterk verhogen. Ook moet de bevestigingsdoorvoer waterdicht blijven."
+    },
+    "timber-frame-stud": {
+      "severity": "high",
+      "title": "Bevestig alleen in stijlen of constructieve platen",
+      "text": "In de gevelplaat van houtskeletbouw mag niet zomaar worden bevestigd. Stel eerst de stijlposities vast."
+    },
+    "vve-permission": {
+      "severity": "medium",
+      "title": "Toestemming van de VvE nodig",
+      "text": "Bij een appartement is de buitenmuur meestal gemeenschappelijk eigendom. Controleer de splitsingsakte en het huishoudelijk reglement en vraag toestemming aan de VvE."
+    },
+    "permit-verify": {
+      "severity": "info",
+      "title": "Controleer de vergunningplicht zelf",
+      "text": "Wij geven geen juridisch oordeel. Doe de Vergunningcheck in het Omgevingsloket voor jouw adres en situatie."
+    },
+    "minor-damage": {
+      "severity": "medium",
+      "title": "Klein onderhoud verdient aandacht",
+      "text": "Je meldde kleine gebreken zoals haarscheuren, lichte vochtplekken of een enkel los deel. Dat is geen reden om je plan te stoppen, maar herstel deze punten voordat je gaat boren. Zo voorkom je dat het gebrek erger wordt."
+    },
+    "not-validated": {
+      "severity": "info",
+      "title": "Prototype-inhoud, niet gevalideerd",
+      "text": "Alle gewichten, bevestigingsmiddelen en methoden in deze versie zijn illustratief en nog niet gevalideerd met constructief onderzoek of testen."
+    }
+  },
+  "measures": [
+    {
+      "id": "sunshade",
+      "label": "Zonnescherm",
+      "summary": "Een zonnescherm houdt de zon buiten en verlaagt de koellast van de woning.",
+      "description": "Een scherm steekt uit ten opzichte van de gevel. Daardoor ontstaat een uitkragende belasting: het scherm vangt wind en het eigen gewicht werkt op een afstand van de gevel.",
+      "illustration": "assets/illustrations/zonnescherm.svg",
+      "loadCharacter": "Winddruk en windzuiging op een uitkragend element, plus eigen gewicht van scherm en ophanging.",
+      "maxAdditionalWeightKgPerM2": null,
+      "weightNote": "Voor een uitkragend scherm is niet alleen het gewicht per m² bepalend, maar vooral de kracht die op de bevestigingspunten ontstaat. Die kracht is nog niet vastgesteld.",
+      "fixingMethodIds": [
+        "mechanical-anchor",
+        "chemical-anchor",
+        "standoff-mount",
+        "timber-screw"
+      ],
+      "requiredMaterials": [
+        {
+          "label": "Ophangconsoles of bevestigingsrail",
+          "specification": null,
+          "note": "Type, afmeting en staalsoort nog niet vastgesteld."
+        },
+        {
+          "label": "Verankering in de dragende laag",
+          "specification": null,
+          "note": "Kandidaat-methode; capaciteit nog niet vastgesteld."
+        },
+        {
+          "label": "RVS bevestigingsmiddelen",
+          "specification": null,
+          "note": "Corrosieklasse nog niet vastgesteld."
+        },
+        {
+          "label": "Waterkerende afdichting van de doorvoer",
+          "specification": null,
+          "note": "Type en detaillering nog niet vastgesteld."
+        }
+      ],
+      "installationConsiderations": [
+        "Bepaal eerst de dragende laag; bevestig nooit alleen in isolatie of stucwerk.",
+        "Houd rekening met de windbelasting op de gekozen breedte en met de hoek waarin het scherm uitvalt.",
+        "Dicht elke doorvoer waterkerend af en voorkom dat water achter de afwerking kan lopen.",
+        "Controleer of de gekozen positie vrij is van leidingen, wapening en bestaande sparingen.",
+        "Een uitvalscherm moet bij harde wind worden ingehaald; neem dat mee in het gebruik."
+      ],
+      "maintenance": [
+        "Controleer jaarlijks de bevestigingspunten op loszitten en corrosie.",
+        "Reinig het doek volgens de instructie van de leverancier.",
+        "Controleer na stormen of het scherm en de ophanging nog correct zitten."
+      ],
+      "permit": {
+        "summary": "Voor gevelwijzigingen aan de voorzijde of een naar openbaar gebied gekeerde zijgevel kunnen lokale regels gelden. Of jouw scherm vergunningvrij is, moet je zelf controleren.",
+        "verificationRequired": true,
+        "sources": [
+          "iplo"
+        ]
+      },
+      "requiredResearch": [
+        "Reken de windbelasting op het gekozen schermtype door.",
+        "Bepaal de trek-, afschuif- en buigcapaciteit van de bevestiging per ondergrond.",
+        "Ontwerp en test een waterdichte doorvoer voor de gekozen gevelafwerking."
+      ],
+      "warnings": [
+        "heavy-cantilever",
+        "permit-verify",
+        "not-validated"
+      ],
+      "sources": [
+        "marktonderzoek",
+        "iplo"
+      ],
+      "validationStatus": "unvalidated",
+      "status": "active"
+    },
+    {
+      "id": "greenFacade",
+      "label": "Groene gevel",
+      "summary": "Beplanting op of tegen de gevel: klimplanten of groene modules.",
+      "description": "Groen op de gevel kan verkoelen, water bufferen en de gevel beschermen. Klimplanten vanaf de grond geven weinig extra gewicht; modules met substraat kunnen juist zwaar worden.",
+      "illustration": "assets/illustrations/groene-gevel.svg",
+      "loadCharacter": "Eigen gewicht van klimhulp of modules, plus nat gewicht van substraat en water, plus windbelasting op de beplanting.",
+      "maxAdditionalWeightKgPerM2": null,
+      "weightNote": "Het gewicht van groen hangt sterk af van substraat, waterinhoud en plantengroei. Een betrouwbare waarde per m² is nog niet vastgesteld.",
+      "fixingMethodIds": [
+        "mechanical-anchor",
+        "chemical-anchor",
+        "standoff-mount",
+        "timber-screw"
+      ],
+      "requiredMaterials": [
+        {
+          "label": "Klimhulp of draagrail",
+          "specification": null,
+          "note": "Type en maat nog niet vastgesteld."
+        },
+        {
+          "label": "Verankering in de dragende laag",
+          "specification": null,
+          "note": "Kandidaat-methode; capaciteit nog niet vastgesteld."
+        },
+        {
+          "label": "RVS kabels, gaas of frame",
+          "specification": null,
+          "note": "Materiaalkeuze en corrosieklasse nog niet vastgesteld."
+        },
+        {
+          "label": "Waterdichte doorvoer en afwatering",
+          "specification": null,
+          "note": "Detail nog niet uitgewerkt."
+        }
+      ],
+      "installationConsiderations": [
+        "Houd afstand tot de gevel voor ventilatie en onderhoud, tenzij een grondgebonden systeem wordt gebruikt.",
+        "Voorkom dat water langs de gevel loopt en zorg voor een gecontroleerde afvoer.",
+        "Houd rekening met groei: het gewicht en de windvang nemen toe in de tijd.",
+        "Zorg dat de klimhulp bereikbaar blijft voor onderhoud en snoeiwerk."
+      ],
+      "maintenance": [
+        "Snoei een tot twee keer per jaar en controleer daarbij de bevestiging.",
+        "Controleer kabels en frames op corrosie en spanning.",
+        "Verwijder blad en vuil uit de afwatering."
+      ],
+      "permit": {
+        "summary": "Voor een groene gevel kan een vergunning of melding nodig zijn, afhankelijk van de gemeente en de positie van de gevel. Controleer dit zelf in het Omgevingsloket.",
+        "verificationRequired": true,
+        "sources": [
+          "iplo"
+        ]
+      },
+      "requiredResearch": [
+        "Bepaal het natte gewicht per m² voor de gekozen module of klimhulp.",
+        "Onderzoek de windbelasting op begroeide elementen.",
+        "Test de waterdichtheid en de afwatering van de bevestigingspunten.",
+        "Onderzoek de brandveiligheid van toegevoegd groen en substraat."
+      ],
+      "warnings": [
+        "green-water",
+        "permit-verify",
+        "not-validated"
+      ],
+      "sources": [
+        "marktonderzoek",
+        "iplo",
+        "nen6068"
+      ],
+      "validationStatus": "unvalidated",
+      "status": "active"
+    },
+    {
+      "id": "timberSlats",
+      "label": "Zonwerende houten latten",
+      "summary": "Houten latten voor de gevel dempen de zon terwijl ventilatie mogelijk blijft.",
+      "description": "Een lattenstructuur op afstand van de gevel houdt directe zon tegen, maar laat lucht doorstromen. Daarmee blijft de gevel droog en koelt de constructie minder op.",
+      "illustration": "assets/illustrations/houten-latten.svg",
+      "loadCharacter": "Eigen gewicht van latten en regelwerk, plus winddruk en windzuiging op het halfopen scherm.",
+      "maxAdditionalWeightKgPerM2": null,
+      "weightNote": "Het gewicht hangt af van houtsoort, hart-op-hartafstand en het regelwerk. Een gevalideerde waarde per m² is nog niet vastgesteld.",
+      "fixingMethodIds": [
+        "mechanical-anchor",
+        "chemical-anchor",
+        "standoff-mount",
+        "timber-screw"
+      ],
+      "requiredMaterials": [
+        {
+          "label": "Houten latten",
+          "specification": null,
+          "note": "Houtsoort, profielmaat en onderlinge afstand nog niet vastgesteld."
+        },
+        {
+          "label": "Regelwerk of draagrail",
+          "specification": null,
+          "note": "Type en afmeting nog niet vastgesteld."
+        },
+        {
+          "label": "Verankering in de dragende laag",
+          "specification": null,
+          "note": "Kandidaat-methode; capaciteit nog niet vastgesteld."
+        },
+        {
+          "label": "Waterdichte doorvoer",
+          "specification": null,
+          "note": "Detail nog niet uitgewerkt."
+        }
+      ],
+      "installationConsiderations": [
+        "Voorzie een spouw of ventilatieruimte tussen latten en gevel, zodat vocht kan drogen.",
+        "Houd rekening met uitzetting en krimp van hout en met de bevestiging van kopse kanten.",
+        "Gebruik een duurzame houtsoort of een passende bescherming.",
+        "Controleer de doorvoer op waterdichtheid, ook bij kleine bevestigingspunten."
+      ],
+      "maintenance": [
+        "Controleer de latten jaarlijks op scheuren, verkleuring en loszitten.",
+        "Reinig de ventilatieruimte zodat deze niet verstopt raakt.",
+        "Beoordeel periodiek of een beschermende afwerking nodig is."
+      ],
+      "permit": {
+        "summary": "Het aanbrengen van een lattenstructuur kan gezien worden als een gevelwijziging. Controleer in het Omgevingsloket of voor jouw gevel een vergunning of melding nodig is.",
+        "verificationRequired": true,
+        "sources": [
+          "iplo"
+        ]
+      },
+      "requiredResearch": [
+        "Bepaal het gewicht per m² van latten plus regelwerk.",
+        "Onderzoek de windbelasting op een halfopen scherm.",
+        "Test de bevestigingspunten in de relevante ondergronden.",
+        "Onderzoek het brandgedrag van de gekozen houtsoort op de gevel."
+      ],
+      "warnings": [
+        "permit-verify",
+        "not-validated"
+      ],
+      "sources": [
+        "marktonderzoek",
+        "iplo",
+        "nen6068"
+      ],
+      "validationStatus": "unvalidated",
+      "status": "active"
+    }
+  ],
+  "fixingMethods": [
+    {
+      "id": "mechanical-anchor",
+      "label": "Mechanisch anker (plug met schroef of bout)",
+      "description": "Een mechanisch anker spreidt zich in de ondergrond en geeft directe verankering. Toepasbaarheid verschilt sterk per materiaal en per steenconfiguratie.",
+      "suitableSubstrates": [
+        "concrete",
+        "solid-brick",
+        "calcium-silicate"
+      ],
+      "suitableMeasures": [
+        "sunshade",
+        "greenFacade",
+        "timberSlats"
+      ],
+      "capacityKg": null,
+      "validationStatus": "unvalidated",
+      "note": "Kandidaat-methode. Er is nog geen anker gekozen en er is geen capaciteit vastgesteld.",
+      "sources": [
+        "marktonderzoek"
+      ]
+    },
+    {
+      "id": "chemical-anchor",
+      "label": "Chemisch anker (injectieanker)",
+      "description": "Een injectieanker vult de boorgaten in holle of poreuze materialen met een mortel of hars en kan daardoor geschikt zijn waar mechanische ankers minder grip hebben.",
+      "suitableSubstrates": [
+        "perforated-brick",
+        "solid-brick",
+        "aerated-concrete",
+        "calcium-silicate"
+      ],
+      "suitableMeasures": [
+        "sunshade",
+        "greenFacade",
+        "timberSlats"
+      ],
+      "capacityKg": null,
+      "validationStatus": "unvalidated",
+      "note": "Kandidaat-methode. Type, diameter en uithardproces zijn niet vastgesteld.",
+      "sources": [
+        "marktonderzoek"
+      ]
+    },
+    {
+      "id": "standoff-mount",
+      "label": "Afstandsmontage met thermische onderbreking",
+      "description": "Bij buitengevelisolatie loopt de bevestiging door het isolatiepakket naar de dragende laag. Thermische onderbreking en waterdichting zijn dan essentieel.",
+      "suitableSubstrates": [
+        "concrete",
+        "solid-brick",
+        "perforated-brick",
+        "calcium-silicate",
+        "aerated-concrete"
+      ],
+      "suitableMeasures": [
+        "sunshade",
+        "greenFacade",
+        "timberSlats"
+      ],
+      "capacityKg": null,
+      "validationStatus": "unvalidated",
+      "note": "Kandidaat-methode, alleen relevant in combinatie met buitengevelisolatie. Details zijn bij ons nog niet uitgewerkt.",
+      "sources": [
+        "marktonderzoek",
+        "fischer-thermax"
+      ]
+    },
+    {
+      "id": "timber-screw",
+      "label": "Houtschroef in stijl of constructieve plaat",
+      "description": "In houtskeletbouw wordt de bevestiging in de stijlen of in een aantoonbaar constructieve plaat opgenomen.",
+      "suitableSubstrates": [
+        "timber-frame"
+      ],
+      "suitableMeasures": [
+        "greenFacade",
+        "timberSlats"
+      ],
+      "capacityKg": null,
+      "validationStatus": "unvalidated",
+      "note": "Kandidaat-methode. Stijlposities en plaatmateriaal moeten eerst worden vastgesteld.",
+      "sources": [
+        "marktonderzoek"
+      ]
+    }
+  ],
+  "disclaimers": [
+    "Deze website geeft een eerste indicatie op basis van een beperkte set antwoorden. De uitkomst is geen constructieve berekening en geen goedkeuring.",
+    "Er zijn in deze prototypeversie geen gewichten, ankerspecificaties of capaciteiten gevalideerd. Waarden die ontbreken tonen wij als 'Nog niet vastgesteld'.",
+    "De website vervangt nooit een gekwalificeerd constructeur. Laat de definitieve bevestiging altijd beoordelen door een deskundige.",
+    "Over vergunningen geven wij geen juridisch oordeel. Controleer je situatie in het Omgevingsloket (Vergunningcheck).",
+    "Je antwoorden en een eventueel toegevoegde foto blijven in je eigen browser en worden niet verstuurd of opgeslagen."
+  ]
+}

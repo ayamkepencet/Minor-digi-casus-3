@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-labelledby="t">
+  <title id="t">Logo Gevelcheck</title>
+  <rect width="48" height="48" rx="12" fill="#1F3D2B"/>
+  <path d="M11 26 24 14l13 12" stroke="#E3C39B" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M15 26v11h18V26" stroke="#FFFDF8" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+  <path d="M22 37v-7h4v7" stroke="#B9CDBB" stroke-width="2" fill="none"/>
+  <path d="M29 21l3 3 5-6" stroke="#E3C39B" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

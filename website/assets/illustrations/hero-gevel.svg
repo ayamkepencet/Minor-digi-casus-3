@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" role="img" aria-labelledby="t">
+  <title id="t">Schematische doorsnede van een woning met spouwmuur en een gevelelement op een rail.</title>
+  <defs>
+    <pattern id="hg-brick" width="16" height="11" patternUnits="userSpaceOnUse">
+      <rect width="16" height="11" fill="#E3C39B"/>
+      <path d="M0 0H16M0 5.5H16M8 0V5.5M0 5.5V11M16 5.5V11" stroke="#C79062" stroke-width="0.9"/>
+    </pattern>
+    <pattern id="hg-insul" width="11" height="11" patternUnits="userSpaceOnUse">
+      <rect width="11" height="11" fill="#B9CDBB"/>
+      <path d="M0 5.5Q2.75 2 5.5 5.5T11 5.5" stroke="#8FAE94" stroke-width="1.1" fill="none"/>
+    </pattern>
+  </defs>
+
+  <rect width="480" height="340" fill="#F7F4EC"/>
+  <circle cx="414" cy="52" r="22" fill="#E3C39B" opacity=".65"/>
+  <path d="M0 302H480" stroke="#26332B" stroke-width="1.4" opacity=".3"/>
+
+  <!-- house volume -->
+  <rect x="86" y="104" width="276" height="198" fill="#FFFDF8" stroke="#26332B" stroke-width="2"/>
+  <path d="M72 106 224 34 378 106Z" fill="#1F3D2B" stroke="#26332B" stroke-width="2"/>
+
+  <!-- window with awning -->
+  <rect x="132" y="150" width="96" height="78" fill="#DCE8E4" stroke="#26332B" stroke-width="2"/>
+  <path d="M132 189h96M180 150v78" stroke="#26332B" stroke-width="1.1"/>
+  <path d="M120 154 250 136" stroke="#26332B" stroke-width="2.6"/>
+  <path d="M120 154 250 136 250 154 120 172Z" fill="#3C6B4C" opacity=".85" stroke="#26332B" stroke-width="1.3"/>
+
+  <!-- wall build-up on the right edge -->
+  <rect x="300" y="106" width="14" height="196" fill="url(#hg-brick)" stroke="#26332B" stroke-width="1.1"/>
+  <rect x="320" y="106" width="16" height="196" fill="url(#hg-insul)" stroke="#26332B" stroke-width="1.1"/>
+  <rect x="342" y="106" width="20" height="196" fill="#E6E2D6" stroke="#26332B" stroke-width="1.1"/>
+
+  <!-- element on a rail, kept deliberately simple -->
+  <rect x="272" y="214" width="24" height="8" rx="1.5" fill="#1F3D2B" stroke="#26332B" stroke-width="1.1"/>
+  <rect x="278" y="182" width="14" height="34" rx="2" fill="#C08A53" stroke="#26332B" stroke-width="1.1"/>
+
+  <!-- ground-bound climbers -->
+  <path d="M110 302c5-24 1-48 14-66M126 302c-3-20 6-40 0-58M100 302c0-16-5-26 3-40"
+        stroke="#3C6B4C" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  <g fill="#3C6B4C" opacity=".9">
+    <ellipse cx="113" cy="256" rx="8" ry="4.4" transform="rotate(-24 113 256)"/>
+    <ellipse cx="129" cy="268" rx="8" ry="4.4" transform="rotate(18 129 268)"/>
+    <ellipse cx="103" cy="278" rx="7" ry="4" transform="rotate(-14 103 278)"/>
+    <ellipse cx="120" cy="236" rx="7" ry="4" transform="rotate(-32 120 236)"/>
+  </g>
+  <rect x="98" y="288" width="46" height="10" rx="2.5" fill="#E3C39B" stroke="#26332B" stroke-width="1.1"/>
+</svg>

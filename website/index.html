@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gevelcheck · Verduurzaam jouw woning constructief veilig</title>
+    <meta
+      name="description"
+      content="Interactieve gevelcheck voor huiseigenaren: onderzoek welke verduurzamingsmaatregel constructief veilig op jouw gevel kan, met eerlijke aandacht voor wat nog niet vastgesteld is."
+    />
+    <meta name="theme-color" content="#1f3d2b" />
+
+    <meta property="og:title" content="Gevelcheck · Minor Digi Casus 3" />
+    <meta property="og:description" content="Eerste prototype van de gevelcheck: een korte vragenlijst met voorlopig constructief advies." />
+    <meta property="og:type" content="website" />
+
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Direct naar de inhoud</a>
+
+    <header class="site-header">
+      <div class="site-header-inner container">
+        <a class="brand" href="#home" aria-label="Gevelcheck, naar de startpagina">
+          <img src="assets/icons/logo.svg" alt="" width="32" height="32" />
+          <span class="brand-text">
+            <strong>Gevelcheck</strong>
+            <span class="brand-sub">Minor Digi · Casus 3</span>
+          </span>
+        </a>
+
+        <nav class="site-nav" aria-label="Hoofdnavigatie">
+          <a href="#home" data-route-target="home">Home</a>
+          <a href="#gevelcheck" data-route-target="gevelcheck">Gevelcheck</a>
+          <a href="#achtergrond">Achtergrond</a>
+        </nav>
+
+        <button type="button" class="btn btn-primary btn-sm" data-action="start-check">
+          Start de gevelcheck
+        </button>
+      </div>
+    </header>
+
+    <div class="container">
+      <div id="data-error" class="notice notice--error" hidden>
+        <strong>De gegevens konden niet worden geladen.</strong>
+        <p>
+          De vragenlijst en de adviesgegevens staan in JSON-bestanden. Open de website daarom via
+          een lokale webserver in plaats van het bestand direct te openen. Zie
+          <code>website/README.md</code> voor de commando's.
+        </p>
+        <p class="small" id="data-error-detail"></p>
+      </div>
+    </div>
+
+    <main id="main">
+      <!-- ============================= HOME ============================= -->
+      <section class="view" data-view="home">
+        <div class="hero container">
+          <div class="hero-copy">
+            <p class="eyebrow">Constructief veilig verduurzamen</p>
+            <h1 id="home-title" tabindex="-1">Verduurzaam jouw woning constructief veilig.</h1>
+            <p class="lead">
+              Met de gevelcheck breng je je gevelopbouw in kaart en zie je welke maatregel
+              constructief mogelijk lijkt, welke bevestiging daarbij hoort en welke informatie nog
+              ontbreekt.
+            </p>
+            <p class="hero-actions">
+              <button type="button" class="btn btn-primary btn-lg" data-action="start-check">
+                Start de gevelcheck
+              </button>
+              <span class="muted small">5 stappen · geen account · foto's blijven lokaal</span>
+            </p>
+            <p class="notice notice--warning notice--compact">
+              <strong>Prototype:</strong> de uitkomst is een indicatie, geen constructieve
+              goedkeuring. Laat de definitieve bevestiging altijd beoordelen door een constructeur.
+            </p>
+          </div>
+
+          <figure class="hero-visual">
+            <img
+              src="assets/illustrations/hero-gevel.svg"
+              alt="Schematische doorsnede van een woning met spouwmuur en een gevelelement dat met een rail aan de gevel is bevestigd."
+              width="520"
+              height="360"
+            />
+          </figure>
+        </div>
+
+        <section class="section container" id="maatregelen">
+          <header class="section-header">
+            <h2>Drie maatregelen</h2>
+            <p>Deze oplossingen kun je nu helemaal doorlopen.</p>
+          </header>
+
+          <div class="cards">
+            <article class="measure-card">
+              <div class="measure-card-media">
+                <img
+                  src="assets/illustrations/zonnescherm.svg"
+                  alt="Scherm boven een raam met bevestigingsconsoles en windpijlen."
+                  width="320"
+                  height="200"
+                  loading="lazy"
+                />
+              </div>
+              <div class="measure-card-body">
+                <h3>Zonneschermen</h3>
+                <p>Steekt uit, vangt wind en belast de bevestiging op buiging.</p>
+                <button type="button" class="btn btn-ghost btn-sm" data-measure="sunshade">
+                  Start met zonnescherm
+                </button>
+              </div>
+            </article>
+
+            <article class="measure-card">
+              <div class="measure-card-media">
+                <img
+                  src="assets/illustrations/groene-gevel.svg"
+                  alt="Gevel met klimplanten langs kabels en een groene module."
+                  width="320"
+                  height="200"
+                  loading="lazy"
+                />
+              </div>
+              <div class="measure-card-body">
+                <h3>Groene gevels</h3>
+                <p>Klimplanten zijn licht; modules met substraat worden nat zwaar.</p>
+                <button type="button" class="btn btn-ghost btn-sm" data-measure="greenFacade">
+                  Start met groene gevel
+                </button>
+              </div>
+            </article>
+
+            <article class="measure-card">
+              <div class="measure-card-media">
+                <img
+                  src="assets/illustrations/houten-latten.svg"
+                  alt="Horizontale houten latten voor een gevel met ventilatieruimte."
+                  width="320"
+                  height="200"
+                  loading="lazy"
+                />
+              </div>
+              <div class="measure-card-body">
+                <h3>Zonwerende houten latten</h3>
+                <p>Dempen zon, laten ventilatie toe en vragen een draagkrachtig regelwerk.</p>
+                <button type="button" class="btn btn-ghost btn-sm" data-measure="timberSlats">
+                  Start met houten latten
+                </button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section container" id="werkwijze">
+          <header class="section-header">
+            <h2>Zo werkt het</h2>
+          </header>
+          <ol class="workflow">
+            <li><strong>Woninggegevens</strong><span>Type, bouwjaar, bekendheid met de gevel</span></li>
+            <li><strong>Gevelopbouw</strong><span>Afwerking, spouw, isolatie, dragende laag</span></li>
+            <li><strong>Staat van de gevel</strong><span>Scheuren, vocht, losse delen</span></li>
+            <li><strong>Maatregel</strong><span>Wat je wilt toevoegen</span></li>
+            <li><strong>Advies</strong><span>Overzicht, uitkomst en ontbrekende gegevens</span></li>
+          </ol>
+          <p class="muted small">
+            Weet je iets niet? Kies dan "Ik weet het niet". Dat is informatie, geen fout antwoord.
+          </p>
+        </section>
+
+        <section class="section container" id="achtergrond">
+          <h2>Achtergrond</h2>
+
+          <details class="explain panel">
+            <summary>Over het project en de modulaire verbinding</summary>
+            <p>
+              Dit project heeft twee sporen. De website helpt bewoners bepalen welke
+              verduurzaming bij hun gevel past. Daarnaast werken we aan een modulaire
+              gevelverbinding: één gestandaardiseerde rail of basisplaat met verwisselbare
+              adapters, en bevestigingssets die passen bij de werkelijke gevelconstructie.
+            </p>
+            <figure class="figure figure--compact">
+              <img
+                src="assets/illustrations/verbinding.svg"
+                alt="Schematische opbouw: verankering in de draagconstructie, rail en verwisselbare adapter met gevelelement."
+                width="460"
+                height="300"
+                loading="lazy"
+              />
+              <figcaption>Opbouw van de verbinding: verankering, gestandaardiseerde rail, verwisselbare adapter.</figcaption>
+            </figure>
+            <ul class="plain-list compact">
+              <li>De buitenste koppeling kan worden gestandaardiseerd.</li>
+              <li>De verankering blijft ondergeschikt aan de ondergrond: beton, metselwerk of houtskeletbouw.</li>
+              <li>Elementen blijven afzonderlijk vervangbaar en uitbreidbaar.</li>
+            </ul>
+            <p class="muted small">
+              De gevelcheck en de verbinding zijn in dit prototype nog niet technisch gekoppeld; de
+              adviezen zijn daarom nog niet productspecifiek.
+            </p>
+          </details>
+
+          <details class="explain panel">
+            <summary>Wat deze website wel en niet doet</summary>
+            <p class="no-margin"><strong>Wel:</strong> een voorlopige indicatie, inzicht in ontbrekende gegevens, kandidaat-bevestigingsmethoden, materialen, onderhoud en een vergunningcheck.</p>
+            <p class="no-margin"><strong>Niet:</strong> geen constructieve berekening of goedkeuring, geen vastgestelde gewichten of ankerspecificaties, geen juridisch oordeel, en geen vervanging van een constructeur.</p>
+          </details>
+
+          <details class="explain panel">
+            <summary>Bronnen en onderbouwing</summary>
+            <ul class="plain-list compact">
+              <li>Interne marktverkenning gevelbevestiging (map <code>verbinding/</code> in de repository).</li>
+              <li>IPLO en het Omgevingsloket voor vergunninginformatie.</li>
+              <li>NEN 6068 voor brandveiligheid van gevels.</li>
+            </ul>
+            <p class="muted small">
+              Alle technische waarden in dit prototype zijn nog niet gevalideerd en worden getoond
+              als "Nog niet vastgesteld".
+            </p>
+          </details>
+        </section>
+      </section>
+
+      <!-- ========================== GEVELCHECK ========================== -->
+      <section class="view container" data-view="gevelcheck" hidden>
+        <div id="questionnaire"></div>
+      </section>
+
+      <!-- =========================== RESULTATEN =========================== -->
+      <section class="view container" data-view="resultaten" hidden>
+        <div id="results"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <p class="footer-title">Gevelcheck</p>
+          <p class="muted small">Prototype voor Minor Digi · Casus 3.</p>
+        </div>
+        <div>
+          <p class="footer-title">Documentatie</p>
+          <p class="muted small">Zie <code>website/README.md</code>; de oorspronkelijke planning staat in <code>website/website.md</code>.</p>
+        </div>
+        <div>
+          <p class="footer-title">Belangrijk</p>
+          <p class="muted small">Geen constructieve goedkeuring. Controleer vergunningen zelf in het Omgevingsloket.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>

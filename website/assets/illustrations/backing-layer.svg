@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 160" role="img" aria-labelledby="t">
+  <title id="t">Afwerking, isolatie en de dragende laag; de dragende laag is gemarkeerd.</title>
+  <rect width="480" height="160" fill="#F7F4EC"/>
+
+  <rect x="60" y="30" width="46" height="100" fill="#E3C39B" stroke="#26332B" stroke-width="2"/>
+  <rect x="112" y="30" width="38" height="100" fill="#B9CDBB" stroke="#26332B" stroke-width="2" opacity=".85"/>
+  <rect x="156" y="30" width="90" height="100" fill="#E6E2D6" stroke="#1F3D2B" stroke-width="3"/>
+
+  <!-- arrow towards the load-bearing layer -->
+  <path d="M62 80h86" stroke="#1F3D2B" stroke-width="2.2" fill="none"/>
+  <path d="M142 73l10 7-10 7" fill="#1F3D2B"/>
+</svg>

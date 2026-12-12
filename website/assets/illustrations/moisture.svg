@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 160" role="img" aria-labelledby="t">
+  <title id="t">Gevel met vochtplekken en witte uitbloeiing.</title>
+  <rect width="440" height="160" fill="#F7F4EC"/>
+  <rect x="60" y="24" width="320" height="112" fill="#EFEAD9" stroke="#26332B" stroke-width="2"/>
+  <ellipse cx="148" cy="66" rx="40" ry="24" fill="#9FB6AE" opacity=".55"/>
+  <ellipse cx="238" cy="100" rx="50" ry="20" fill="#9FB6AE" opacity=".4"/>
+  <g fill="#FFFDF8" stroke="#CFCBBE" stroke-width="1">
+    <circle cx="312" cy="58" r="6.5"/><circle cx="328" cy="72" r="4.5"/><circle cx="298" cy="76" r="4"/>
+    <circle cx="318" cy="90" r="5.5"/><circle cx="338" cy="88" r="4"/>
+  </g>
+</svg>
